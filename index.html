@@ -1,0 +1,2798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GoMamma — Domains, NVMe Cloud Hosting & AI Website Builder CMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            gd: {
+              teal: '#00A4A6',
+              tealDark: '#008385',
+              emerald: '#1BDBDB',
+              mint: '#D8EFEF',
+              midnight: '#111111',
+              slate: '#1A1F24',
+              ink: '#2B2B2B'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F8FAFC;
+      color: #111827;
+      overflow-x: hidden;
+    }
+
+    /* Animated Template Preview Effects */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(2deg); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.65; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.06); }
+    }
+    @keyframes slideBar {
+      0% { transform: translateX(-100%); }
+      50% { transform: translateX(0%); }
+      100% { transform: translateX(100%); }
+    }
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .anim-float { animation: floatSlow 4s ease-in-out infinite; }
+    .anim-pulse-glow { animation: pulseGlow 3s ease-in-out infinite; }
+    .anim-gradient {
+      background-size: 200% 200%;
+      animation: gradientShift 6s ease infinite;
+    }
+    .anim-scanline::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
+      animation: slideBar 3.2s infinite;
+    }
+
+    /* Builder Canvas & Drag Styles */
+    .builder-drop-zone.drag-over {
+      outline: 2px dashed #00A4A6;
+      background-color: rgba(0, 164, 166, 0.06);
+    }
+    .canvas-section {
+      transition: all 0.2s ease;
+    }
+    .canvas-section:hover {
+      outline: 2px solid #00A4A6;
+    }
+    .canvas-section.selected-block {
+      outline: 2px solid #008385;
+      box-shadow: 0 0 0 4px rgba(0, 164, 166, 0.16);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #F1F5F9; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP PROMO BANNER -->
+  <div class="bg-[#111111] text-white text-xs py-2 px-4 border-b border-white/10">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="bg-[#00A4A6] text-white font-bold px-2 py-0.5 rounded text-[11px] uppercase tracking-wider">Flash Deal</span>
+        <span class="text-gray-200">Get a <strong>.COM</strong> for <span class="text-[#1BDBDB] font-bold">$0.99/1st yr*</span> + Free AI Website Builder & SSL!</span>
+      </div>
+      <div class="flex items-center gap-4 text-gray-300">
+        <button onclick="switchTab('domains')" class="hover:text-[#1BDBDB] transition underline">Claim .COM Offer</button>
+        <span class="hidden sm:inline text-gray-600">|</span>
+        <span class="hidden sm:inline"><i class="fa-solid fa-headset text-[#1BDBDB] mr-1"></i> 24/7 Cloud Support: +1 (480) 505-8877</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand Logo -->
+        <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('home')">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#00A4A6] to-[#111111] flex items-center justify-center text-white shadow-md">
+            <i class="fa-solid fa-bolt text-lg text-[#1BDBDB]"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="font-display font-extrabold text-xl tracking-tight text-gray-900">Nova<span class="text-[#00A4A6]">Daddy</span></span>
+              <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-teal-50 text-[#008385] border border-teal-200">Cloud CMS</span>
+            </div>
+            <p class="text-[10px] text-gray-500 -mt-0.5 hidden sm:block">Domains • NVMe Hosting • AI Builder</p>
+          </div>
+        </div>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-1">
+          <button onclick="switchTab('home')" data-nav="home" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-gray-700 hover:bg-gray-100 transition flex items-center gap-2">
+            <i class="fa-solid fa-house text-xs"></i> Home
+          </button>
+          <button onclick="switchTab('domains')" data-nav="domains" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-gray-700 hover:bg-gray-100 transition flex items-center gap-2">
+            <i class="fa-solid fa-globe text-xs"></i> Domains & AI Ideas
+          </button>
+          <button onclick="switchTab('hosting')" data-nav="hosting" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-gray-700 hover:bg-gray-100 transition flex items-center gap-2">
+            <i class="fa-solid fa-server text-xs"></i> Hosting & Sites
+          </button>
+          <button onclick="switchTab('templates')" data-nav="templates" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-gray-700 hover:bg-gray-100 transition flex items-center gap-2">
+            <i class="fa-solid fa-layer-group text-xs"></i> 250 Templates
+          </button>
+          <button onclick="switchTab('builder')" data-nav="builder" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-gray-700 hover:bg-gray-100 transition flex items-center gap-2">
+            <i class="fa-solid fa-wand-magic-sparkles text-xs text-[#00A4A6]"></i> AI Website Builder
+          </button>
+        </nav>
+
+        <!-- Right Status & Cart / Quick Actions -->
+        <div class="flex items-center gap-2.5">
+          <button onclick="switchTab('domains')" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-teal-50 text-[#008385] border border-teal-200 text-xs font-bold hover:bg-teal-100 transition">
+            <i class="fa-solid fa-circle-check"></i>
+            <span id="nav-domain-count">2 Active Domains</span>
+          </button>
+          <button onclick="openCartModal()" class="relative p-2.5 rounded-xl border border-gray-200 hover:border-[#00A4A6] text-gray-700 hover:text-[#00A4A6] transition">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span id="cart-badge" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-[#00A4A6] text-white text-[11px] font-bold flex items-center justify-center">0</span>
+          </button>
+          <button onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl border border-gray-200 text-gray-700">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t border-gray-100 grid grid-cols-2 sm:grid-cols-3 gap-2">
+        <button onclick="switchTab('home'); toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-gray-50 text-left text-sm font-semibold text-gray-800 hover:bg-teal-50"><i class="fa-solid fa-house mr-2 text-[#00A4A6]"></i>Home</button>
+        <button onclick="switchTab('domains'); toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-gray-50 text-left text-sm font-semibold text-gray-800 hover:bg-teal-50"><i class="fa-solid fa-globe mr-2 text-[#00A4A6]"></i>Domains & Ideas</button>
+        <button onclick="switchTab('hosting'); toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-gray-50 text-left text-sm font-semibold text-gray-800 hover:bg-teal-50"><i class="fa-solid fa-server mr-2 text-[#00A4A6]"></i>Hosting & Sites</button>
+        <button onclick="switchTab('templates'); toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-gray-50 text-left text-sm font-semibold text-gray-800 hover:bg-teal-50"><i class="fa-solid fa-layer-group mr-2 text-[#00A4A6]"></i>250 Templates</button>
+        <button onclick="switchTab('builder'); toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-teal-600 text-left text-sm font-semibold text-white col-span-2 sm:col-span-1"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>AI Builder CMS</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- GLOBAL NOTIFICATION TOAST -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- TAB 1: HOMEPAGE (HERO SEARCH, 8-SLIDE SLIDER, PIXABAY VIDEO, HOSTING) -->
+  <!-- ===================================================================== -->
+  <main id="view-home" class="tab-view flex-1">
+    <!-- GoDaddy-Style Instant Domain Search Bar Banner -->
+    <section class="bg-gradient-to-b from-[#D8EFEF]/70 via-white to-white pt-6 pb-8 border-b border-gray-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white p-2.5 sm:p-3 rounded-2xl shadow-lg border border-gray-200 flex flex-col md:flex-row items-stretch md:items-center gap-2.5">
+          <div class="flex-1 flex items-center gap-3 px-3 py-2">
+            <i class="fa-solid fa-magnifying-glass text-[#00A4A6] text-lg"></i>
+            <input
+              id="home-domain-input"
+              type="text"
+              placeholder="Type the domain you want or describe your startup idea (e.g. 'quantum coffee' or 'novapay.ai')..."
+              class="w-full text-base sm:text-lg font-medium text-gray-900 placeholder-gray-400 focus:outline-none"
+              onkeydown="if(event.key==='Enter') triggerHomeDomainSearch()"
+            />
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="triggerHomeDomainSearch('ideas')" class="px-4 py-3.5 rounded-xl bg-teal-50 text-[#008385] hover:bg-teal-100 font-bold text-sm transition whitespace-nowrap flex items-center gap-2">
+              <i class="fa-solid fa-lightbulb"></i> AI Name Ideas
+            </button>
+            <button onclick="triggerHomeDomainSearch('search')" class="px-6 py-3.5 rounded-xl bg-[#111111] hover:bg-[#00A4A6] text-white font-bold text-sm sm:text-base transition whitespace-nowrap shadow-md flex items-center gap-2">
+              Search Domains <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- TLD Price Ticker Pills -->
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="quickSearchTld('.com')" class="px-3 py-1.5 rounded-full bg-white border border-gray-200 hover:border-[#00A4A6] font-semibold shadow-sm transition">
+              <span class="font-extrabold text-gray-900">.com</span> <span class="text-[#008385] font-bold ml-1">$0.99/yr</span>
+            </button>
+            <button onclick="quickSearchTld('.ai')" class="px-3 py-1.5 rounded-full bg-white border border-gray-200 hover:border-[#00A4A6] font-semibold shadow-sm transition">
+              <span class="font-extrabold text-gray-900">.ai</span> <span class="text-[#008385] font-bold ml-1">$59.99/yr</span>
+            </button>
+            <button onclick="quickSearchTld('.io')" class="px-3 py-1.5 rounded-full bg-white border border-gray-200 hover:border-[#00A4A6] font-semibold shadow-sm transition">
+              <span class="font-extrabold text-gray-900">.io</span> <span class="text-[#008385] font-bold ml-1">$29.99/yr</span>
+            </button>
+            <button onclick="quickSearchTld('.store')" class="px-3 py-1.5 rounded-full bg-white border border-gray-200 hover:border-[#00A4A6] font-semibold shadow-sm transition">
+              <span class="font-extrabold text-gray-900">.store</span> <span class="text-[#008385] font-bold ml-1">$1.99/yr</span>
+            </button>
+            <button onclick="quickSearchTld('.tech')" class="px-3 py-1.5 rounded-full bg-white border border-gray-200 hover:border-[#00A4A6] font-semibold shadow-sm transition">
+              <span class="font-extrabold text-gray-900">.tech</span> <span class="text-[#008385] font-bold ml-1">$3.49/yr</span>
+            </button>
+          </div>
+          <div class="text-gray-500 font-medium flex items-center gap-2">
+            <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+            ICANN Accredited Registrar • Instant DNS Propagation
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8-SLIDE INTERACTIVE SHOWCASE CAROUSEL -->
+    <section class="py-8 sm:py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-[#00A4A6]">All-In-One Cloud Ecosystem</span>
+          <h1 class="font-display text-2xl sm:text-4xl font-extrabold text-gray-900 mt-1">Everything You Need to Launch & Scale Online</h1>
+        </div>
+        <!-- Slide Counter & Controls -->
+        <div class="flex items-center gap-3">
+          <span id="slider-counter" class="text-xs font-bold px-3 py-1.5 rounded-full bg-gray-900 text-white">Slide 1 / 8</span>
+          <button onclick="prevSlide()" aria-label="Previous slide" class="w-10 h-10 rounded-full bg-white border border-gray-300 hover:border-[#00A4A6] hover:text-[#00A4A6] flex items-center justify-center shadow-sm transition">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+          <button onclick="nextSlide()" aria-label="Next slide" class="w-10 h-10 rounded-full bg-white border border-gray-300 hover:border-[#00A4A6] hover:text-[#00A4A6] flex items-center justify-center shadow-sm transition">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Main 8-Slide Stage -->
+      <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-gray-200 bg-[#111111]">
+        <div id="hero-slider-track" class="transition-all duration-500">
+          <!-- Slides injected dynamically by JS for crisp 8-slide interactive control -->
+        </div>
+
+        <!-- 8-Slide Thumbnail / Pill Selector Bar -->
+        <div class="bg-black/80 backdrop-blur-md border-t border-white/10 p-3 sm:p-4">
+          <div id="slider-dots-bar" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
+            <!-- 8 interactive slide tabs rendered here -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MANDATORY PIXABAY VIDEO FOOTAGE SHOWCASE SECTION -->
+    <section class="py-12 bg-[#111111] text-white relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-8 gap-4">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00A4A6]/20 border border-[#00A4A6]/40 text-[#1BDBDB] text-xs font-bold mb-3">
+              <i class="fa-solid fa-film"></i> LIVE CLOUD & CREATOR STUDIO FOOTAGE (PIXABAY HD)
+            </div>
+            <h2 class="font-display text-2xl sm:text-4xl font-extrabold">Global NVMe Edge Infrastructure & AI Studio in Action</h2>
+            <p class="text-gray-400 mt-2 max-w-2xl text-sm sm:text-base">
+              Watch how our global fiber-optic data centers, automated DNS routing, and real-time drag-and-drop AI builder power 2.4M+ websites worldwide with 99.99% uptime.
+            </p>
+          </div>
+          <!-- Video Footage Channel Switcher -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="switchPixabayVideo(0)" id="vid-btn-0" class="vid-switch-btn px-3.5 py-2 rounded-xl bg-[#00A4A6] text-white text-xs font-bold transition">
+              <i class="fa-solid fa-network-wired mr-1"></i> Global Fiber Network
+            </button>
+            <button onclick="switchPixabayVideo(1)" id="vid-btn-1" class="vid-switch-btn px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-gray-200 text-xs font-bold transition">
+              <i class="fa-solid fa-code mr-1"></i> Creator Dev Studio
+            </button>
+            <button onclick="switchPixabayVideo(2)" id="vid-btn-2" class="vid-switch-btn px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-gray-200 text-xs font-bold transition">
+              <i class="fa-solid fa-microchip mr-1"></i> AI Neural Core
+            </button>
+          </div>
+        </div>
+
+        <!-- Cinematic HTML5 Video Player Container -->
+        <div class="relative rounded-3xl overflow-hidden border border-white/15 shadow-2xl bg-black aspect-video max-h-[540px] w-full">
+          <video
+            id="pixabay-showcase-video"
+            class="w-full h-full object-cover"
+            autoplay
+            muted
+            loop
+            playsinline
+            poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='600'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2300A4A6'/%3E%3Cstop offset='100%25' stop-color='%23111111'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1200' height='600' fill='url(%23g)'/%3E%3C/svg%3E"
+          >
+            <source id="pixabay-video-src" src="https://cdn.pixabay.com/video/2020/05/25/40130-424930032_large.mp4" type="video/mp4" />
+            Your browser does not support HTML5 video.
+          </video>
+
+          <!-- Glassmorphic Overlay HUD -->
+          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent pointer-events-none"></div>
+
+          <!-- Top Live Status Badge -->
+          <div class="absolute top-4 left-4 right-4 flex items-center justify-between">
+            <div class="flex items-center gap-2 bg-black/65 backdrop-blur-md border border-white/15 px-3.5 py-1.5 rounded-full text-xs font-semibold">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span id="video-caption-title">Pixabay Stream #1: High-Speed Global Cloud Backbone</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="toggleVideoPlay()" id="video-play-btn" class="w-9 h-9 rounded-full bg-black/65 hover:bg-[#00A4A6] backdrop-blur-md border border-white/20 text-white flex items-center justify-center transition" title="Play / Pause">
+                <i class="fa-solid fa-pause text-xs"></i>
+              </button>
+              <button onclick="toggleVideoMute()" id="video-mute-btn" class="px-3 h-9 rounded-full bg-black/65 hover:bg-[#00A4A6] backdrop-blur-md border border-white/20 text-white text-xs font-bold flex items-center gap-1.5 transition">
+                <i class="fa-solid fa-volume-xmark"></i> <span>Unmute</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Bottom Telemetry Overlay Bar -->
+          <div class="absolute bottom-4 left-4 right-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3 sm:p-4">
+              <div class="text-[11px] uppercase tracking-wider text-gray-300">Edge Locations</div>
+              <div class="text-xl sm:text-2xl font-extrabold text-[#1BDBDB] mt-0.5">42 Data Centers</div>
+            </div>
+            <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3 sm:p-4">
+              <div class="text-[11px] uppercase tracking-wider text-gray-300">NVMe Read Speed</div>
+              <div class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">7,400 MB/s</div>
+            </div>
+            <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3 sm:p-4">
+              <div class="text-[11px] uppercase tracking-wider text-gray-300">Animated Templates</div>
+              <div class="text-xl sm:text-2xl font-extrabold text-[#1BDBDB] mt-0.5">250 Curated</div>
+            </div>
+            <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3 sm:p-4 flex items-center justify-between">
+              <div>
+                <div class="text-[11px] uppercase tracking-wider text-gray-300">AI Site Builder</div>
+                <div class="text-sm sm:text-base font-extrabold text-white mt-0.5">Launch in 60s</div>
+              </div>
+              <button onclick="switchTab('builder')" class="px-3 py-2 rounded-xl bg-[#00A4A6] hover:bg-[#1BDBDB] hover:text-black text-white font-bold text-xs transition">
+                Try Now
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOSTING PRICING & QUICK LAUNCH SECTION -->
+    <section class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-[#00A4A6]">NVMe Cloud Web Hosting</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-gray-900 mt-1">Blazing-Fast Hosting Built for Growth</h2>
+        <p class="text-gray-600 mt-2">Every plan includes Free Domain for 1 Year, Automated SSL Certificates, Daily Backups, and 1-Click AI Website Builder CMS.</p>
+
+        <!-- Billing Cycle Toggle -->
+        <div class="inline-flex items-center bg-gray-200/80 p-1 rounded-full mt-5">
+          <button onclick="setBillingCycle('annual')" id="bill-annual" class="px-5 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#111111] text-white transition">Annual (Save 65%)</button>
+          <button onclick="setBillingCycle('monthly')" id="bill-monthly" class="px-5 py-2 rounded-full text-xs sm:text-sm font-bold text-gray-700 transition">Monthly</button>
+        </div>
+      </div>
+
+      <div id="hosting-plans-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- TAB 2: DOMAIN GENERATOR, IDEA ENGINE & DOMAIN MANAGEMENT CENTER       -->
+  <!-- ===================================================================== -->
+  <section id="view-domains" class="tab-view hidden flex-1 py-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+    <!-- Top Sub-navigation for Domain Center -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-gray-200">
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-widest text-[#00A4A6]">Domain Registrar & AI Naming Lab</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-gray-900">Domain Generator, Brand Ideas & DNS Manager</h2>
+      </div>
+      <div class="flex items-center gap-2 bg-gray-100 p-1.5 rounded-2xl self-start">
+        <button onclick="switchDomainSubTab('generator')" id="dom-sub-generator" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-gray-900 shadow-sm transition">
+          <i class="fa-solid fa-wand-magic-sparkles text-[#00A4A6] mr-1.5"></i> Domain Generator & Ideas
+        </button>
+        <button onclick="switchDomainSubTab('manage')" id="dom-sub-manage" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-gray-600 hover:text-gray-900 transition">
+          <i class="fa-solid fa-sliders text-[#00A4A6] mr-1.5"></i> Manage My Domains (<span id="my-domains-badge">2</span>)
+        </button>
+      </div>
+    </div>
+
+    <!-- SUB-PANEL A: AI DOMAIN GENERATOR & IDEA SUGGESTER -->
+    <div id="domain-panel-generator" class="mt-6">
+      <div class="bg-gradient-to-r from-[#111111] via-[#1A1F24] to-[#004D4E] rounded-3xl p-6 sm:p-8 text-white shadow-xl">
+        <div class="max-w-3xl">
+          <span class="inline-block px-3 py-1 rounded-full bg-[#00A4A6]/30 text-[#1BDBDB] text-xs font-bold mb-3">
+            <i class="fa-solid fa-sparkles mr-1"></i> AI Brandable Domain & Niche Idea Engine
+          </span>
+          <h3 class="font-display text-xl sm:text-3xl font-extrabold">Generate Memorable Domains & Startup Brand Ideas</h3>
+          <p class="text-gray-300 text-sm mt-1.5">Enter keywords, industry, or product vibe. We check availability across 8 TLDs and explain why each name converts.</p>
+        </div>
+
+        <div class="mt-6 grid grid-cols-1 md:grid-cols-12 gap-3">
+          <div class="md:col-span-6">
+            <label class="block text-[11px] uppercase tracking-wider text-gray-300 font-bold mb-1">Keyword, Brand Seed, or Exact Domain</label>
+            <input id="dom-gen-keyword" type="text" value="nova cloud" placeholder="e.g. zenith pay, eco roast, pixel craft..." class="w-full px-4 py-3.5 rounded-xl bg-white text-gray-900 font-semibold focus:outline-none focus:ring-2 focus:ring-[#1BDBDB]" onkeydown="if(event.key==='Enter') runDomainGenerator()" />
+          </div>
+          <div class="md:col-span-3">
+            <label class="block text-[11px] uppercase tracking-wider text-gray-300 font-bold mb-1">Industry / Vibe</label>
+            <select id="dom-gen-industry" class="w-full px-4 py-3.5 rounded-xl bg-white text-gray-900 font-semibold focus:outline-none">
+              <option value="AI & SaaS">AI & SaaS Tech</option>
+              <option value="E-Commerce">E-Commerce & Retail</option>
+              <option value="Creative Agency">Creative & Design Studio</option>
+              <option value="Fintech & Crypto">Fintech & Web3</option>
+              <option value="Food & Hospitality">Cafe, Food & Lifestyle</option>
+              <option value="Health & Wellness">Health & Wellness</option>
+            </select>
+          </div>
+          <div class="md:col-span-3 flex items-end">
+            <button onclick="runDomainGenerator()" class="w-full py-3.5 px-5 rounded-xl bg-[#00A4A6] hover:bg-[#1BDBDB] hover:text-black text-white font-extrabold text-sm transition shadow-lg flex items-center justify-center gap-2">
+              <i class="fa-solid fa-bolt"></i> Generate Ideas
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Inspiration Chips -->
+        <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+          <span class="text-gray-400">Try trending prompts:</span>
+          <button onclick="presetDomainIdea('velox ai', 'AI & SaaS')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 transition">Velox AI</button>
+          <button onclick="presetDomainIdea('nordic brew', 'Food & Hospitality')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 transition">Nordic Brew</button>
+          <button onclick="presetDomainIdea('lumina cart', 'E-Commerce')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 transition">Lumina Cart</button>
+          <button onclick="presetDomainIdea('kinetic studio', 'Creative Agency')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 transition">Kinetic Studio</button>
+        </div>
+      </div>
+
+      <!-- AI Brand Strategy Idea Box -->
+      <div id="ai-naming-strategy-box" class="mt-6 bg-teal-50/80 border border-teal-200 rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-[#00A4A6] text-white flex items-center justify-center shrink-0 mt-0.5">
+            <i class="fa-solid fa-brain"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-gray-900 text-sm sm:text-base" id="strategy-headline">AI Naming & SEO Tip for "nova cloud"</h4>
+            <p class="text-xs sm:text-sm text-gray-600 mt-0.5" id="strategy-body">Combining a high-energy prefix with an action-oriented suffix increases brand recall by 42%. Secure the .COM for global trust and .AI for tech authority.</p>
+          </div>
+        </div>
+        <button onclick="runDomainGenerator(true)" class="px-4 py-2 rounded-xl bg-white border border-teal-300 text-[#008385] font-bold text-xs hover:bg-teal-100 transition shrink-0">
+          <i class="fa-solid fa-rotate mr-1"></i> Shuffle Fresh Ideas
+        </button>
+      </div>
+
+      <!-- Generated Domain Results Grid -->
+      <div id="domain-results-grid" class="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+
+    <!-- SUB-PANEL B: MANAGE MY DOMAINS (DNS, SSL, NAMESERVERS, AUTO-RENEW) -->
+    <div id="domain-panel-manage" class="hidden mt-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left Domain Portfolio List -->
+        <div class="lg:col-span-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-gray-900">Your Registered Domains</h3>
+            <button onclick="switchDomainSubTab('generator')" class="text-xs font-bold text-[#00A4A6] hover:underline">+ Register New</button>
+          </div>
+          <div id="registered-domains-list" class="space-y-2.5">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- Right Domain Control Console -->
+        <div class="lg:col-span-8 bg-white rounded-3xl border border-gray-200 shadow-sm p-6" id="domain-inspector-panel">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- TAB 3: HOSTING SELLING & SITE MANAGEMENT CONTROL PANEL                -->
+  <!-- ===================================================================== -->
+  <section id="view-hosting" class="tab-view hidden flex-1 py-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-gray-200">
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-widest text-[#00A4A6]">Cloud Server & Site Operations (cPanel / hPanel)</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-gray-900">Hosting Plans & Active Website Manager</h2>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button onclick="deployNewSiteModal()" class="px-4 py-2.5 rounded-xl bg-[#00A4A6] hover:bg-[#008385] text-white font-bold text-sm shadow-sm transition flex items-center gap-2">
+          <i class="fa-solid fa-plus"></i> Deploy New Hosted Site
+        </button>
+        <button onclick="switchTab('builder')" class="px-4 py-2.5 rounded-xl bg-[#111111] hover:bg-gray-800 text-white font-bold text-sm transition flex items-center gap-2">
+          <i class="fa-solid fa-wand-magic-sparkles text-[#1BDBDB]"></i> Open AI Site Builder
+        </button>
+      </div>
+    </div>
+
+    <!-- Server Telemetry Summary Bar -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+      <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm">
+        <div class="flex items-center justify-between text-xs font-bold text-gray-500">
+          <span>NVMe CLUSTER CPU</span>
+          <i class="fa-solid fa-microchip text-[#00A4A6]"></i>
+        </div>
+        <div class="text-2xl font-extrabold text-gray-900 mt-2">18.4% <span class="text-xs font-semibold text-emerald-600">Optimal</span></div>
+        <div class="w-full h-2 bg-gray-100 rounded-full mt-3 overflow-hidden">
+          <div class="h-full bg-[#00A4A6] rounded-full" style="width: 18.4%"></div>
+        </div>
+      </div>
+      <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm">
+        <div class="flex items-center justify-between text-xs font-bold text-gray-500">
+          <span>DDR5 ECC MEMORY</span>
+          <i class="fa-solid fa-memory text-[#00A4A6]"></i>
+        </div>
+        <div class="text-2xl font-extrabold text-gray-900 mt-2">6.2 / 32 GB</div>
+        <div class="w-full h-2 bg-gray-100 rounded-full mt-3 overflow-hidden">
+          <div class="h-full bg-indigo-500 rounded-full" style="width: 24%"></div>
+        </div>
+      </div>
+      <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm">
+        <div class="flex items-center justify-between text-xs font-bold text-gray-500">
+          <span>NVMe SSD STORAGE</span>
+          <i class="fa-solid fa-hard-drive text-[#00A4A6]"></i>
+        </div>
+        <div class="text-2xl font-extrabold text-gray-900 mt-2">42.8 / 200 GB</div>
+        <div class="w-full h-2 bg-gray-100 rounded-full mt-3 overflow-hidden">
+          <div class="h-full bg-emerald-500 rounded-full" style="width: 21%"></div>
+        </div>
+      </div>
+      <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm">
+        <div class="flex items-center justify-between text-xs font-bold text-gray-500">
+          <span>GLOBAL CDN UPTIME</span>
+          <i class="fa-solid fa-shield-halved text-emerald-500"></i>
+        </div>
+        <div class="text-2xl font-extrabold text-emerald-600 mt-2">99.998%</div>
+        <div class="text-xs text-gray-500 mt-2">DDoS WAF & Auto-SSL Active</div>
+      </div>
+    </div>
+
+    <!-- Active Hosted Websites Manager -->
+    <div class="mt-8">
+      <h3 class="font-display text-xl font-extrabold text-gray-900 mb-4">Your Active Hosted Websites & Cloud Instances</h3>
+      <div id="hosted-sites-list" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+
+    <!-- Upgrade / Buy Additional Hosting Packages -->
+    <div class="mt-12 pt-8 border-t border-gray-200">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <h3 class="font-display text-xl font-extrabold text-gray-900">Scale With Dedicated NVMe Cloud Hosting</h3>
+          <p class="text-sm text-gray-500">Instant provisioning with cPanel, Node.js, PHP 8.3, WordPress Toolkit, and SSH access.</p>
+        </div>
+      </div>
+      <div id="hosting-plans-grid-secondary" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- TAB 4: 250 ANIMATED TEMPLATES GALLERY (TEMPLATEMO & THEMEFOREST)      -->
+  <!-- ===================================================================== -->
+  <section id="view-templates" class="tab-view hidden flex-1 py-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-gray-200">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-[#008385] text-xs font-bold mb-2">
+          <i class="fa-solid fa-wand-sparkles"></i> 250 ANIMATED HTML5 TEMPLATES • TEMPLATEMO & THEMEFOREST EDITION
+        </div>
+        <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-gray-900">Curated Animated Website Templates</h2>
+        <p class="text-gray-600 text-sm mt-1">All 250 templates feature live CSS3/JS motion animations and 1-click import into our Drag-and-Drop AI Builder CMS.</p>
+      </div>
+
+      <!-- Search & Source Filter -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+        <div class="relative">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+          <input
+            id="tpl-search-input"
+            type="text"
+            placeholder="Search 250 templates (e.g. Lantern, Avada, SaaS)..."
+            oninput="filterTemplates()"
+            class="pl-9 pr-4 py-2.5 rounded-xl border border-gray-300 bg-white text-sm font-medium focus:outline-none focus:border-[#00A4A6] w-full sm:w-64"
+          />
+        </div>
+        <select id="tpl-source-filter" onchange="filterTemplates()" class="px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-sm font-semibold focus:outline-none">
+          <option value="ALL">All Sources (250)</option>
+          <option value="TemplateMo">TemplateMo Animated (125)</option>
+          <option value="ThemeForest">ThemeForest Pro (125)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Category Pills -->
+    <div id="tpl-category-pills" class="flex items-center gap-2 overflow-x-auto py-4">
+      <!-- Rendered dynamically -->
+    </div>
+
+    <!-- Results Count & Pagination Controls -->
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-5 text-xs sm:text-sm text-gray-600">
+      <div>Showing <strong id="tpl-showing-range" class="text-gray-900">1–24</strong> of <strong id="tpl-total-count" class="text-[#00A4A6]">250</strong> animated templates</div>
+      <div class="flex items-center gap-2" id="tpl-pagination-top"></div>
+    </div>
+
+    <!-- Templates Grid -->
+    <div id="templates-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <!-- Rendered dynamically -->
+    </div>
+
+    <!-- Bottom Pagination -->
+    <div class="mt-8 flex items-center justify-center gap-2" id="tpl-pagination-bottom"></div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- TAB 5: DRAG-AND-DROP WEBSITE BUILDER CMS + AI CHAT CO-PILOT           -->
+  <!-- ===================================================================== -->
+  <section id="view-builder" class="tab-view hidden flex-1 flex flex-col bg-gray-100">
+    <!-- Top Builder Studio Toolbar -->
+    <div class="bg-[#111111] text-white px-4 py-2.5 border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="px-2.5 py-1 rounded-lg bg-[#00A4A6] text-white font-extrabold text-xs">CMS STUDIO</span>
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="builder-project-title" class="font-bold text-sm">Celadon AI SaaS Landing</span>
+            <span id="builder-template-badge" class="text-[11px] px-2 py-0.5 rounded bg-white/10 text-[#1BDBDB]">TemplateMo #002</span>
+          </div>
+          <p class="text-[11px] text-gray-400">Drag blocks, click text to edit inline, or ask the AI Co-Pilot to redesign live.</p>
+        </div>
+      </div>
+
+      <!-- Responsive Viewport Switcher -->
+      <div class="hidden md:flex items-center bg-white/10 p-1 rounded-xl">
+        <button onclick="setBuilderViewport('desktop')" id="vp-desktop" class="px-3 py-1 rounded-lg bg-[#00A4A6] text-white text-xs font-bold transition"><i class="fa-solid fa-desktop mr-1"></i> Desktop</button>
+        <button onclick="setBuilderViewport('tablet')" id="vp-tablet" class="px-3 py-1 rounded-lg text-gray-300 hover:text-white text-xs font-bold transition"><i class="fa-solid fa-tablet-screen-button mr-1"></i> Tablet</button>
+        <button onclick="setBuilderViewport('mobile')" id="vp-mobile" class="px-3 py-1 rounded-lg text-gray-300 hover:text-white text-xs font-bold transition"><i class="fa-solid fa-mobile-screen mr-1"></i> Mobile</button>
+      </div>
+
+      <!-- Builder Action Buttons -->
+      <div class="flex items-center gap-2">
+        <button onclick="toggleAiChatDrawer()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#00A4A6] to-emerald-500 text-white font-bold text-xs shadow-md flex items-center gap-1.5 hover:opacity-95 transition">
+          <i class="fa-solid fa-robot"></i> AI Chat Co-Pilot
+        </button>
+        <button onclick="exportBuilderHtml()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs transition" title="Download Standalone HTML">
+          <i class="fa-solid fa-code"></i> Export HTML
+        </button>
+        <button onclick="publishBuilderSite()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-xs transition flex items-center gap-1.5">
+          <i class="fa-solid fa-rocket"></i> Publish Live
+        </button>
+      </div>
+    </div>
+
+    <!-- Main 3-Column / 4-Column Workspace -->
+    <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-[760px]">
+      <!-- LEFT SIDEBAR: DRAGGABLE COMPONENTS & THEME SETTINGS -->
+      <aside class="lg:col-span-3 xl:col-span-2 bg-white border-r border-gray-200 p-4 flex flex-col gap-5 overflow-y-auto">
+        <div>
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-gray-500 mb-2.5">Drag & Drop Blocks</h3>
+          <p class="text-[11px] text-gray-400 mb-3">Drag onto canvas or click <strong>+</strong> to append section.</p>
+          <div id="draggable-blocks-palette" class="grid grid-cols-2 lg:grid-cols-1 gap-2">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-gray-200">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-gray-500 mb-2.5">Global Theme Palette</h3>
+          <div class="grid grid-cols-4 gap-2">
+            <button onclick="applyBuilderTheme('#00A4A6', '#111111', '#FFFFFF')" class="h-8 rounded-lg bg-gradient-to-r from-[#00A4A6] to-[#111111] border border-gray-300" title="GoDaddy Teal"></button>
+            <button onclick="applyBuilderTheme('#6366F1', '#0F172A', '#F8FAFC')" class="h-8 rounded-lg bg-gradient-to-r from-indigo-500 to-slate-900 border border-gray-300" title="Midnight Indigo"></button>
+            <button onclick="applyBuilderTheme('#EC4899', '#18181B', '#FFF1F2')" class="h-8 rounded-lg bg-gradient-to-r from-pink-500 to-zinc-900 border border-gray-300" title="Neon Rose"></button>
+            <button onclick="applyBuilderTheme('#D97706', '#1C1917', '#FFFBEB')" class="h-8 rounded-lg bg-gradient-to-r from-amber-600 to-stone-900 border border-gray-300" title="Luxury Gold"></button>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-gray-200">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-gray-500 mb-2">Connected Domain</h3>
+          <select id="builder-connected-domain" onchange="saveBuilderState()" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs font-bold text-gray-800 bg-gray-50">
+            <!-- Populated from user's domains -->
+          </select>
+        </div>
+      </aside>
+
+      <!-- CENTER LIVE INTERACTIVE CANVAS -->
+      <div class="lg:col-span-6 xl:col-span-7 p-4 sm:p-6 overflow-y-auto flex flex-col items-center bg-gray-200/70">
+        <div
+          id="builder-canvas-wrapper"
+          ondragover="handleCanvasDragOver(event)"
+          ondragleave="handleCanvasDragLeave(event)"
+          ondrop="handleCanvasDrop(event)"
+          class="builder-drop-zone w-full max-w-4xl bg-white rounded-2xl shadow-xl border border-gray-300 overflow-hidden transition-all duration-300 min-h-[640px]"
+        >
+          <!-- Top Fake Browser Chrome -->
+          <div class="bg-gray-100 border-b border-gray-200 px-4 py-2 flex items-center justify-between">
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-full bg-rose-400"></span>
+              <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+              <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+            </div>
+            <div class="bg-white border border-gray-200 rounded-lg px-4 py-1 text-[11px] font-semibold text-gray-600 flex items-center gap-2">
+              <i class="fa-solid fa-lock text-emerald-600"></i>
+              <span id="canvas-browser-url">https://novadaddy-demo.com</span>
+            </div>
+            <button onclick="resetBuilderToDefault()" class="text-[11px] text-gray-500 hover:text-gray-900 font-semibold">Reset</button>
+          </div>
+
+          <!-- Dynamic Rendered Website Sections -->
+          <div id="builder-canvas-sections" class="divide-y divide-gray-100">
+            <!-- Sections rendered here -->
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT SIDEBAR: INTEGRATED AI CHAT SYSTEM & BLOCK INSPECTOR -->
+      <aside id="builder-right-panel" class="lg:col-span-3 bg-white border-l border-gray-200 flex flex-col h-[760px]">
+        <!-- Sub-tabs: AI Chat vs Block Properties -->
+        <div class="grid grid-cols-2 border-b border-gray-200 bg-gray-50">
+          <button onclick="switchBuilderRightTab('ai')" id="br-tab-ai" class="py-3 text-xs font-extrabold text-[#008385] border-b-2 border-[#00A4A6] bg-white">
+            <i class="fa-solid fa-robot mr-1"></i> AI Chat Co-Pilot
+          </button>
+          <button onclick="switchBuilderRightTab('inspector')" id="br-tab-inspector" class="py-3 text-xs font-extrabold text-gray-500 hover:text-gray-900">
+            <i class="fa-solid fa-sliders mr-1"></i> Block Inspector
+          </button>
+        </div>
+
+        <!-- PANEL 1: AI CHAT SYSTEM (LIVE CANVAS MUTATOR) -->
+        <div id="builder-ai-chat-panel" class="flex-1 flex flex-col overflow-hidden">
+          <div class="p-3 bg-teal-50/70 border-b border-teal-100 text-[11px] text-gray-700">
+            <strong>Live AI Builder Assistant:</strong> Tell me what to change, add, or restyle—I will update your website canvas immediately!
+          </div>
+
+          <!-- Chat Messages Feed -->
+          <div id="ai-chat-messages" class="flex-1 p-3.5 overflow-y-auto space-y-3 text-xs">
+            <!-- Messages populated dynamically -->
+          </div>
+
+          <!-- Quick AI Prompt Chips -->
+          <div class="px-3 py-2 bg-gray-50 border-t border-gray-200 flex gap-1.5 overflow-x-auto">
+            <button onclick="sendQuickAiCommand('Switch to dark mode theme')" class="px-2.5 py-1 rounded-full bg-white border border-gray-300 hover:border-[#00A4A6] text-[11px] font-semibold whitespace-nowrap">Dark Mode</button>
+            <button onclick="sendQuickAiCommand('Add a pricing table section')" class="px-2.5 py-1 rounded-full bg-white border border-gray-300 hover:border-[#00A4A6] text-[11px] font-semibold whitespace-nowrap">+ Pricing</button>
+            <button onclick="sendQuickAiCommand('Rewrite hero for an AI startup')" class="px-2.5 py-1 rounded-full bg-white border border-gray-300 hover:border-[#00A4A6] text-[11px] font-semibold whitespace-nowrap">AI Startup Copy</button>
+            <button onclick="sendQuickAiCommand('Add Pixabay video showcase block')" class="px-2.5 py-1 rounded-full bg-white border border-gray-300 hover:border-[#00A4A6] text-[11px] font-semibold whitespace-nowrap">+ Video Block</button>
+          </div>
+
+          <!-- Chat Input Form -->
+          <div class="p-3 border-t border-gray-200 bg-white flex items-center gap-2">
+            <input
+              id="ai-chat-input"
+              type="text"
+              placeholder="Ask AI to edit site, add blocks, change colors..."
+              onkeydown="if(event.key==='Enter') handleAiChatSubmit()"
+              class="flex-1 px-3 py-2.5 rounded-xl border border-gray-300 text-xs focus:outline-none focus:border-[#00A4A6]"
+            />
+            <button onclick="handleAiChatSubmit()" class="w-9 h-9 rounded-xl bg-[#00A4A6] hover:bg-[#008385] text-white flex items-center justify-center shrink-0 transition">
+              <i class="fa-solid fa-paper-plane text-xs"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- PANEL 2: SELECTED BLOCK INSPECTOR -->
+        <div id="builder-inspector-panel" class="hidden flex-1 p-4 overflow-y-auto space-y-4 text-xs">
+          <div id="inspector-content">
+            <p class="text-gray-500">Click any section on the website canvas to customize its headline, subtitle, button CTA, background style, and animation effect.</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MODALS: TEMPLATE PREVIEW, CART CHECKOUT, DEPLOY SITE                  -->
+  <!-- ===================================================================== -->
+  <!-- Template Live Preview Modal -->
+  <div id="template-preview-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl border border-gray-200 flex flex-col max-h-[90vh]">
+      <div class="bg-[#111111] text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="modal-tpl-source" class="px-2 py-0.5 rounded bg-[#00A4A6] text-white text-[11px] font-bold">TemplateMo</span>
+            <h3 id="modal-tpl-name" class="font-display font-extrabold text-lg">Template Name</h3>
+          </div>
+          <p id="modal-tpl-meta" class="text-xs text-gray-400 mt-0.5">Category • Animated HTML5 + CSS3 Keyframes</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="modal-tpl-edit-btn" class="px-4 py-2 rounded-xl bg-[#00A4A6] hover:bg-[#1BDBDB] hover:text-black text-white font-extrabold text-xs transition flex items-center gap-1.5">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Edit in Builder CMS
+          </button>
+          <button onclick="closeModal('template-preview-modal')" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+      <div id="modal-tpl-body" class="p-6 overflow-y-auto flex-1 bg-gray-50">
+        <!-- Dynamic animated live preview rendered here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Shopping Cart Modal -->
+  <div id="cart-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-gray-200">
+      <div class="bg-[#111111] text-white px-6 py-4 flex items-center justify-between">
+        <h3 class="font-display font-extrabold text-lg"><i class="fa-solid fa-cart-shopping text-[#1BDBDB] mr-2"></i>Your Cloud Cart</h3>
+        <button onclick="closeModal('cart-modal')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="p-6">
+        <div id="cart-items-list" class="space-y-3 max-h-64 overflow-y-auto">
+          <!-- Cart items -->
+        </div>
+        <div class="mt-5 pt-4 border-t border-gray-200 flex items-center justify-between">
+          <span class="text-sm font-bold text-gray-600">Total Due Today</span>
+          <span id="cart-total-price" class="text-2xl font-extrabold text-gray-900">$0.00</span>
+        </div>
+        <button onclick="checkoutCart()" class="mt-4 w-full py-3.5 rounded-xl bg-[#00A4A6] hover:bg-[#008385] text-white font-extrabold text-sm shadow-lg transition">
+          Complete Instant Provisioning <i class="fa-solid fa-arrow-right ml-1"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#111111] text-gray-400 border-t border-white/10 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div>
+          <div class="flex items-center gap-2 text-white font-display font-extrabold text-xl">
+            <i class="fa-solid fa-bolt text-[#1BDBDB]"></i> Nova<span class="text-[#00A4A6]">Daddy</span>
+          </div>
+          <p class="text-xs text-gray-400 mt-3 leading-relaxed">
+            All-in-one Domain Registrar, NVMe Cloud Hosting, 250 Animated Templates Library, and Drag-and-Drop AI Website Builder CMS.
+          </p>
+        </div>
+        <div>
+          <h4 class="text-white font-bold text-sm mb-3">Domains & Ideas</h4>
+          <ul class="space-y-2 text-xs">
+            <li><button onclick="switchTab('domains')" class="hover:text-[#1BDBDB]">AI Domain Name Generator</button></li>
+            <li><button onclick="switchTab('domains'); switchDomainSubTab('manage')" class="hover:text-[#1BDBDB]">DNS & Nameserver Manager</button></li>
+            <li><button onclick="quickSearchTld('.ai')" class="hover:text-[#1BDBDB]">.AI & .IO Startup Domains</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-bold text-sm mb-3">Cloud & Builder</h4>
+          <ul class="space-y-2 text-xs">
+            <li><button onclick="switchTab('hosting')" class="hover:text-[#1BDBDB]">NVMe Cloud Hosting Plans</button></li>
+            <li><button onclick="switchTab('templates')" class="hover:text-[#1BDBDB]">250 Animated Templates</button></li>
+            <li><button onclick="switchTab('builder')" class="hover:text-[#1BDBDB]">Drag & Drop AI Site Builder</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-bold text-sm mb-3">Platform Status</h4>
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 text-xs">
+            <div class="flex items-center gap-2 text-emerald-400 font-bold">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span> All 42 Edge Nodes Operational
+            </div>
+            <p class="text-gray-400 mt-1">State automatically persisted in your browser localStorage.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION ENGINE                                         -->
+  <!-- ===================================================================== -->
+  <script>
+    // -------------------------------------------------------------------------
+    // 1. GLOBAL STATE & PERSISTENCE (localStorage)
+    // -------------------------------------------------------------------------
+    const STORAGE_KEY = 'novadaddy_platform_v1';
+
+    const DEFAULT_DOMAINS = [
+      {
+        id: 'dom-1',
+        name: 'novadaddy-demo.com',
+        registrar: 'NovaDaddy ICANN',
+        expires: '2028-12-16',
+        autoRenew: true,
+        privacy: true,
+        ssl: true,
+        connectedSite: 'Celadon AI SaaS Landing',
+        nameservers: ['ns1.novadaddy-dns.com', 'ns2.novadaddy-dns.com'],
+        dnsRecords: [
+          { type: 'A', host: '@', value: '104.21.48.192', ttl: '600' },
+          { type: 'CNAME', host: 'www', value: 'novadaddy-demo.com', ttl: '3600' },
+          { type: 'MX', host: '@', value: 'mail.novadaddy-cloud.com', ttl: '3600' },
+          { type: 'TXT', host: '@', value: 'v=spf1 include:spf.novadaddy.com ~all', ttl: '3600' }
+        ]
+      },
+      {
+        id: 'dom-2',
+        name: 'veloxstudio.ai',
+        registrar: 'NovaDaddy ICANN',
+        expires: '2027-09-24',
+        autoRenew: true,
+        privacy: true,
+        ssl: true,
+        connectedSite: 'Kinetic Creative Agency',
+        nameservers: ['ns1.novadaddy-dns.com', 'ns2.novadaddy-dns.com'],
+        dnsRecords: [
+          { type: 'A', host: '@', value: '172.67.182.44', ttl: '600' },
+          { type: 'CNAME', host: 'www', value: 'veloxstudio.ai', ttl: '3600' }
+        ]
+      }
+    ];
+
+    const DEFAULT_HOSTED_SITES = [
+      {
+        id: 'site-1',
+        name: 'Celadon AI SaaS Landing',
+        domain: 'novadaddy-demo.com',
+        plan: 'Deluxe NVMe Cloud',
+        runtime: 'Node.js 20 LTS + Edge CDN',
+        ssl: true,
+        storageUsed: '4.2 GB',
+        bandwidth: '142 GB',
+        status: 'Online'
+      },
+      {
+        id: 'site-2',
+        name: 'Kinetic Creative Agency',
+        domain: 'veloxstudio.ai',
+        plan: 'Ultimate Cloud Pro',
+        runtime: 'PHP 8.3 + Redis Cache',
+        ssl: true,
+        storageUsed: '8.9 GB',
+        bandwidth: '310 GB',
+        status: 'Online'
+      }
+    ];
+
+    const DEFAULT_BUILDER_STATE = {
+      projectTitle: 'Celadon AI SaaS Landing',
+      templateSource: 'TemplateMo #002',
+      primaryColor: '#00A4A6',
+      darkColor: '#111111',
+      bgColor: '#FFFFFF',
+      connectedDomain: 'novadaddy-demo.com',
+      sections: [
+        {
+          id: 'sec-hero-1',
+          type: 'hero',
+          badge: 'NEXT-GEN CLOUD & AI PLATFORM',
+          title: 'Launch Your Digital Empire in 60 Seconds',
+          subtitle: 'Combine ultra-fast NVMe hosting, instant .COM & .AI domains, and animated templates inside one drag-and-drop studio.',
+          ctaText: 'Start Free Trial',
+          secondaryCta: 'Watch Live Demo',
+          darkTheme: true,
+          animation: 'anim-float'
+        },
+        {
+          id: 'sec-features-1',
+          type: 'features',
+          badge: 'WHY CREATORS CHOOSE US',
+          title: 'Engineered for Speed, SEO & Conversion',
+          subtitle: 'Every site published on NovaDaddy automatically receives global CDN caching, DDoS protection, and mobile responsiveness.',
+          items: [
+            { icon: 'fa-bolt', heading: '7,400 MB/s NVMe Speed', text: 'Sub-100ms global TTFB powered by 42 edge data centers.' },
+            { icon: 'fa-wand-magic-sparkles', heading: 'AI Co-Pilot Editing', text: 'Describe any layout or copy change in plain English and watch it update live.' },
+            { icon: 'fa-shield-halved', heading: 'Zero-Config SSL & WAF', text: 'Enterprise TLS 1.3 encryption and automated daily snapshots.' }
+          ],
+          darkTheme: false,
+          animation: ''
+        },
+        {
+          id: 'sec-video-1',
+          type: 'video',
+          badge: 'LIVE STUDIO PREVIEW',
+          title: 'See Our Global Cloud Backbone in Motion',
+          subtitle: 'Real-time deployment pipeline powered by high-definition Pixabay infrastructure footage.',
+          videoUrl: 'https://cdn.pixabay.com/video/2020/05/25/40130-424930032_large.mp4',
+          darkTheme: true,
+          animation: ''
+        },
+        {
+          id: 'sec-pricing-1',
+          type: 'pricing',
+          badge: 'TRANSPARENT PRICING',
+          title: 'Simple Plans That Scale With You',
+          subtitle: 'No hidden fees. Upgrade or cancel anytime with a single click.',
+          darkTheme: false,
+          animation: ''
+        }
+      ]
+    };
+
+    let appState = loadState();
+    let currentSlideIdx = 0;
+    let billingCycle = 'annual';
+    let selectedDomainId = appState.domains[0]?.id || null;
+    let selectedBuilderSectionId = appState.builder.sections[0]?.id || null;
+    let tplCategory = 'All';
+    let tplPage = 1;
+    const TPL_PER_PAGE = 24;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            domains: parsed.domains || DEFAULT_DOMAINS,
+            hostedSites: parsed.hostedSites || DEFAULT_HOSTED_SITES,
+            builder: parsed.builder || DEFAULT_BUILDER_STATE,
+            cart: parsed.cart || []
+          };
+        }
+      } catch (e) {
+        console.warn('State reset fallback:', e);
+      }
+      return {
+        domains: JSON.parse(JSON.stringify(DEFAULT_DOMAINS)),
+        hostedSites: JSON.parse(JSON.stringify(DEFAULT_HOSTED_SITES)),
+        builder: JSON.parse(JSON.stringify(DEFAULT_BUILDER_STATE)),
+        cart: []
+      };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        updateHeaderCounters();
+      } catch (e) {
+        console.warn('Could not persist state:', e);
+      }
+    }
+
+    function updateHeaderCounters() {
+      const domCountEl = document.getElementById('nav-domain-count');
+      const domBadgeEl = document.getElementById('my-domains-badge');
+      const cartBadgeEl = document.getElementById('cart-badge');
+      if (domCountEl) domCountEl.textContent = `${appState.domains.length} Active Domain${appState.domains.length === 1 ? '' : 's'}`;
+      if (domBadgeEl) domBadgeEl.textContent = appState.domains.length;
+      if (cartBadgeEl) cartBadgeEl.textContent = appState.cart.length;
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = type === 'success'
+        ? 'bg-[#111111] text-white border-[#00A4A6]'
+        : 'bg-amber-950 text-amber-100 border-amber-500';
+      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border-l-4 shadow-2xl text-xs sm:text-sm font-semibold flex items-center gap-2.5 transition-all transform translate-y-2 opacity-0 ${colors}`;
+      toast.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check text-[#1BDBDB]' : 'fa-circle-info text-amber-400'}"></i><span>${message}</span>`;
+      container.appendChild(toast);
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    // -------------------------------------------------------------------------
+    // 2. NAVIGATION & TAB SWITCHING
+    // -------------------------------------------------------------------------
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById(`view-${tabName}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.nav === tabName) {
+          btn.classList.add('bg-teal-50', 'text-[#008385]');
+        } else {
+          btn.classList.remove('bg-teal-50', 'text-[#008385]');
+        }
+      });
+
+      if (tabName === 'domains') {
+        renderRegisteredDomains();
+      } else if (tabName === 'hosting') {
+        renderHostedSites();
+      } else if (tabName === 'templates') {
+        filterTemplates();
+      } else if (tabName === 'builder') {
+        renderBuilderCanvas();
+        populateBuilderDomainSelect();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. HOMEPAGE: 8-SLIDE SHOWCASE SLIDER & PIXABAY VIDEO PLAYER
+    // -------------------------------------------------------------------------
+    const HERO_SLIDES = [
+      {
+        shortTitle: '1. .COM & .AI Domains',
+        badge: 'ICANN ACCREDITED REGISTRAR',
+        headline: 'Claim Your Perfect .COM or .AI Domain Today',
+        desc: 'Includes Free WHOIS Privacy Protection, instant DNS propagation, and AI-powered brand naming suggestions.',
+        price: '$0.99 / 1st yr*',
+        ctaText: 'Launch Domain Generator',
+        ctaAction: () => switchTab('domains'),
+        gradient: 'from-[#004D4E] via-[#111111] to-[#1A1F24]',
+        accent: '#1BDBDB',
+        icon: 'fa-globe'
+      },
+      {
+        shortTitle: '2. NVMe Cloud Hosting',
+        badge: '7,400 MB/S ENTERPRISE NVMe',
+        headline: 'Ultra-Fast Cloud Hosting With 99.99% Uptime SLA',
+        desc: 'Isolated DDR5 RAM, LiteSpeed Enterprise caching, free automated SSL, and one-click staging environments.',
+        price: 'From $2.99 / mo',
+        ctaText: 'Explore Hosting Plans',
+        ctaAction: () => switchTab('hosting'),
+        gradient: 'from-[#0F172A] via-[#1E1B4B] to-[#111111]',
+        accent: '#818CF8',
+        icon: 'fa-server'
+      },
+      {
+        shortTitle: '3. AI Website Builder',
+        badge: 'DRAG-AND-DROP + AI CO-PILOT',
+        headline: 'Build & Edit Websites Using Live AI Chat Commands',
+        desc: 'Drag responsive sections onto your canvas, edit text inline, or ask our AI assistant to redesign your page in real time.',
+        price: 'Included Free',
+        ctaText: 'Open AI Builder Studio',
+        ctaAction: () => switchTab('builder'),
+        gradient: 'from-[#064E3B] via-[#111111] to-[#008385]',
+        accent: '#34D399',
+        icon: 'fa-wand-magic-sparkles'
+      },
+      {
+        shortTitle: '4. 250 Animated Themes',
+        badge: 'TEMPLATEMO & THEMEFOREST CURATED',
+        headline: '250 Animated HTML5 Templates Ready to Customize',
+        desc: 'Browse 250 motion-rich templates across SaaS, E-Commerce, Agency, and Portfolio—import any design into our CMS in 1 click.',
+        price: '250 Templates',
+        ctaText: 'Browse 250 Templates',
+        ctaAction: () => switchTab('templates'),
+        gradient: 'from-[#3B0764] via-[#111111] to-[#1E293B]',
+        accent: '#E879F9',
+        icon: 'fa-layer-group'
+      },
+      {
+        shortTitle: '5. Managed WordPress',
+        badge: 'AUTO-UPDATES & EDGE CACHING',
+        headline: 'Managed WordPress & Headless CMS Hosting',
+        desc: 'Pre-configured object caching, malware scanning, and one-click migration from any legacy web host.',
+        price: '$4.99 / mo',
+        ctaText: 'Deploy Managed Site',
+        ctaAction: () => switchTab('hosting'),
+        gradient: 'from-[#1E3A8A] via-[#0F172A] to-[#111111]',
+        accent: '#60A5FA',
+        icon: 'fa-brands fa-wordpress'
+      },
+      {
+        shortTitle: '6. SSL & DDoS Shield',
+        badge: 'ZERO-TRUST WEB SECURITY',
+        headline: 'Automated Wildcard SSL & 400Gbps DDoS Mitigation',
+        desc: 'Protect customer checkouts and boost Google search rankings with automatic TLS 1.3 certificates.',
+        price: 'Free With Every Site',
+        ctaText: 'Manage Security & DNS',
+        ctaAction: () => { switchTab('domains'); switchDomainSubTab('manage'); },
+        gradient: 'from-[#134E4A] via-[#111111] to-[#065F46]',
+        accent: '#2DD4BF',
+        icon: 'fa-shield-halved'
+      },
+      {
+        shortTitle: '7. Pro Business Email',
+        badge: 'CUSTOM @YOURDOMAIN EMAIL',
+        headline: 'Look Pro With Domain-Matched Cloud Email',
+        desc: '99.9% spam-free inbox, shared calendars, DKIM/DMARC auto-setup, and seamless mobile sync.',
+        price: '$1.49 / user',
+        ctaText: 'Configure Domain Email',
+        ctaAction: () => { switchTab('domains'); switchDomainSubTab('manage'); },
+        gradient: 'from-[#78350F] via-[#1C1917] to-[#111111]',
+        accent: '#FBBF24',
+        icon: 'fa-envelope-open-text'
+      },
+      {
+        shortTitle: '8. 24/7 AI Site Co-Pilot',
+        badge: 'CONVERSATIONAL CMS ENGINE',
+        headline: 'Your Personal Web Designer & SEO Copywriter 24/7',
+        desc: 'Generate landing page sections, rewrite product headlines, and switch color themes with natural prompts.',
+        price: 'Built Into Builder',
+        ctaText: 'Chat With AI Builder',
+        ctaAction: () => switchTab('builder'),
+        gradient: 'from-[#831843] via-[#111111] to-[#1F2937]',
+        accent: '#F472B6',
+        icon: 'fa-robot'
+      }
+    ];
+
+    function renderHeroSlider() {
+      const track = document.getElementById('hero-slider-track');
+      const dotsBar = document.getElementById('slider-dots-bar');
+      const counter = document.getElementById('slider-counter');
+      const slide = HERO_SLIDES[currentSlideIdx];
+
+      counter.textContent = `Slide ${currentSlideIdx + 1} / ${HERO_SLIDES.length}`;
+
+      track.innerHTML = `
+        <div class="bg-gradient-to-br ${slide.gradient} p-6 sm:p-10 lg:p-12 text-white grid grid-cols-1 lg:grid-cols-12 gap-8 items-center min-h-[380px]">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-extrabold tracking-wider" style="color:${slide.accent}">
+              <i class="fa-solid ${slide.icon}"></i> ${slide.badge}
+            </div>
+            <h2 class="font-display text-2xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">
+              ${slide.headline}
+            </h2>
+            <p class="text-gray-300 text-sm sm:text-base max-w-2xl leading-relaxed">
+              ${slide.desc}
+            </p>
+            <div class="pt-2 flex flex-wrap items-center gap-4">
+              <button onclick="HERO_SLIDES[${currentSlideIdx}].ctaAction()" class="px-6 py-3.5 rounded-xl bg-[#00A4A6] hover:bg-[#1BDBDB] hover:text-black text-white font-extrabold text-sm sm:text-base transition shadow-lg flex items-center gap-2">
+                ${slide.ctaText} <i class="fa-solid fa-arrow-right"></i>
+              </button>
+              <div class="px-4 py-2.5 rounded-xl bg-white/10 border border-white/15">
+                <span class="text-[11px] uppercase text-gray-400 block">Starting At</span>
+                <span class="text-base sm:text-lg font-extrabold" style="color:${slide.accent}">${slide.price}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Animated Vector Dashboard Graphic -->
+          <div class="lg:col-span-5">
+            <div class="relative bg-white/5 backdrop-blur-md border border-white/15 rounded-3xl p-6 shadow-2xl anim-float">
+              <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2">
+                  <div class="w-11 h-11 rounded-2xl flex items-center justify-center text-xl bg-white/10" style="color:${slide.accent}">
+                    <i class="fa-solid ${slide.icon}"></i>
+                  </div>
+                  <div>
+                    <div class="text-xs font-bold text-gray-400">ACTIVE MODULE</div>
+                    <div class="font-bold text-sm text-white">${slide.shortTitle}</div>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-bold">Live Ready</span>
+              </div>
+              <div class="space-y-3">
+                <div class="h-3 bg-white/10 rounded-full overflow-hidden">
+                  <div class="h-full rounded-full transition-all duration-700" style="width:${65 + currentSlideIdx * 4}%; background:${slide.accent}"></div>
+                </div>
+                <div class="grid grid-cols-3 gap-2.5 pt-2">
+                  <div class="bg-black/40 p-3 rounded-xl border border-white/10">
+                    <div class="text-[10px] text-gray-400">Speed Score</div>
+                    <div class="text-base font-extrabold text-white mt-0.5">99 / 100</div>
+                  </div>
+                  <div class="bg-black/40 p-3 rounded-xl border border-white/10">
+                    <div class="text-[10px] text-gray-400">SSL Status</div>
+                    <div class="text-base font-extrabold text-emerald-400 mt-0.5">Active</div>
+                  </div>
+                  <div class="bg-black/40 p-3 rounded-xl border border-white/10">
+                    <div class="text-[10px] text-gray-400">AI Assist</div>
+                    <div class="text-base font-extrabold" style="color:${slide.accent}">Enabled</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      dotsBar.innerHTML = HERO_SLIDES.map((s, idx) => `
+        <button
+          onclick="goToSlide(${idx})"
+          class="text-left px-3 py-2 rounded-xl text-xs font-bold transition truncate border ${
+            idx === currentSlideIdx
+              ? 'bg-[#00A4A6] text-white border-[#1BDBDB] shadow-md'
+              : 'bg-white/5 text-gray-300 border-white/10 hover:bg-white/15'
+          }"
+        >
+          ${s.shortTitle}
+        </button>
+      `).join('');
+    }
+
+    function nextSlide() {
+      currentSlideIdx = (currentSlideIdx + 1) % HERO_SLIDES.length;
+      renderHeroSlider();
+    }
+
+    function prevSlide() {
+      currentSlideIdx = (currentSlideIdx - 1 + HERO_SLIDES.length) % HERO_SLIDES.length;
+      renderHeroSlider();
+    }
+
+    function goToSlide(idx) {
+      currentSlideIdx = idx;
+      renderHeroSlider();
+    }
+
+    // Auto-advance 8-slide carousel every 6.5s
+    setInterval(() => {
+      if (!document.getElementById('view-home').classList.contains('hidden')) {
+        nextSlide();
+      }
+    }, 6500);
+
+    // Pixabay Video Footage Switcher & Controls
+    const PIXABAY_VIDEOS = [
+      {
+        title: 'Pixabay Stream #1: High-Speed Global Cloud Backbone',
+        url: 'https://cdn.pixabay.com/video/2020/05/25/40130-424930032_large.mp4'
+      },
+      {
+        title: 'Pixabay Stream #2: Creator Studio & Live Code Deployment',
+        url: 'https://cdn.pixabay.com/video/2023/10/19/185726-876210695_large.mp4'
+      },
+      {
+        title: 'Pixabay Stream #3: AI Neural Network & Edge Routing',
+        url: 'https://cdn.pixabay.com/video/2021/08/04/83866-584871133_large.mp4'
+      }
+    ];
+
+    function switchPixabayVideo(idx) {
+      const video = document.getElementById('pixabay-showcase-video');
+      const src = document.getElementById('pixabay-video-src');
+      const title = document.getElementById('video-caption-title');
+      const item = PIXABAY_VIDEOS[idx];
+
+      src.src = item.url;
+      title.textContent = item.title;
+      video.load();
+      video.play().catch(() => {});
+
+      document.querySelectorAll('.vid-switch-btn').forEach((btn, i) => {
+        if (i === idx) {
+          btn.className = 'vid-switch-btn px-3.5 py-2 rounded-xl bg-[#00A4A6] text-white text-xs font-bold transition';
+        } else {
+          btn.className = 'vid-switch-btn px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-gray-200 text-xs font-bold transition';
+        }
+      });
+    }
+
+    function toggleVideoMute() {
+      const video = document.getElementById('pixabay-showcase-video');
+      const btn = document.getElementById('video-mute-btn');
+      video.muted = !video.muted;
+      btn.innerHTML = video.muted
+        ? '<i class="fa-solid fa-volume-xmark"></i> <span>Unmute</span>'
+        : '<i class="fa-solid fa-volume-high text-[#1BDBDB]"></i> <span>Mute</span>';
+    }
+
+    function toggleVideoPlay() {
+      const video = document.getElementById('pixabay-showcase-video');
+      const btn = document.getElementById('video-play-btn');
+      if (video.paused) {
+        video.play();
+        btn.innerHTML = '<i class="fa-solid fa-pause text-xs"></i>';
+      } else {
+        video.pause();
+        btn.innerHTML = '<i class="fa-solid fa-play text-xs"></i>';
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. HOSTING PLANS & SITE MANAGEMENT
+    // -------------------------------------------------------------------------
+    const HOSTING_PLANS = [
+      {
+        id: 'plan-starter',
+        name: 'Web Hosting Starter',
+        tagline: 'Ideal for personal portfolios & launch pages',
+        monthlyPrice: 6.99,
+        annualPrice: 2.99,
+        popular: false,
+        specs: ['1 Website', '25 GB NVMe SSD Storage', 'Free Domain ($19.99 value)', 'Free Auto-SSL Certificate', '1-Click AI Site Builder']
+      },
+      {
+        id: 'plan-economy',
+        name: 'Economy NVMe Cloud',
+        tagline: 'Great for growing startups & business sites',
+        monthlyPrice: 9.99,
+        annualPrice: 4.49,
+        popular: false,
+        specs: ['10 Websites', '75 GB NVMe SSD Storage', 'Free Domain + Business Email', 'Daily Automated Backups', '250 Animated Templates']
+      },
+      {
+        id: 'plan-deluxe',
+        name: 'Deluxe Cloud Performance',
+        tagline: 'Most popular for e-commerce & agencies',
+        monthlyPrice: 14.99,
+        annualPrice: 6.99,
+        popular: true,
+        specs: ['50 Websites', '150 GB NVMe SSD Storage', 'Dedicated IP + Staging Env', 'LiteSpeed + Redis Cache', 'Priority 24/7 Cloud Support']
+      },
+      {
+        id: 'plan-ultimate',
+        name: 'Ultimate Enterprise Node',
+        tagline: 'Maximum CPU/RAM power for high traffic',
+        monthlyPrice: 24.99,
+        annualPrice: 11.99,
+        popular: false,
+        specs: ['Unlimited Websites', '300 GB NVMe RAID-10', '4 vCPU / 8 GB DDR5 RAM', 'Global 42-Node CDN + WAF', 'Unlimited AI Co-Pilot Credits']
+      }
+    ];
+
+    function setBillingCycle(cycle) {
+      billingCycle = cycle;
+      document.getElementById('bill-annual').className = cycle === 'annual'
+        ? 'px-5 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#111111] text-white transition'
+        : 'px-5 py-2 rounded-full text-xs sm:text-sm font-bold text-gray-700 transition';
+      document.getElementById('bill-monthly').className = cycle === 'monthly'
+        ? 'px-5 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#111111] text-white transition'
+        : 'px-5 py-2 rounded-full text-xs sm:text-sm font-bold text-gray-700 transition';
+      renderHostingPlans();
+    }
+
+    function renderHostingPlans() {
+      const html = HOSTING_PLANS.map(plan => {
+        const price = billingCycle === 'annual' ? plan.annualPrice : plan.monthlyPrice;
+        return `
+          <div class="relative rounded-3xl p-6 flex flex-col justify-between transition ${
+            plan.popular
+              ? 'bg-[#111111] text-white shadow-2xl ring-2 ring-[#00A4A6]'
+              : 'bg-white text-gray-900 border border-gray-200 shadow-sm hover:shadow-md'
+          }">
+            ${plan.popular ? '<span class="absolute -top-3 left-6 px-3 py-1 rounded-full bg-[#00A4A6] text-white text-[11px] font-extrabold uppercase tracking-wider">Best Value</span>' : ''}
+            <div>
+              <h3 class="font-display font-extrabold text-lg">${plan.name}</h3>
+              <p class="text-xs ${plan.popular ? 'text-gray-400' : 'text-gray-500'} mt-1">${plan.tagline}</p>
+              <div class="mt-5 pb-5 border-b ${plan.popular ? 'border-white/10' : 'border-gray-100'}">
+                <div class="flex items-baseline gap-1">
+                  <span class="text-3xl font-extrabold ${plan.popular ? 'text-[#1BDBDB]' : 'text-gray-900'}">$${price.toFixed(2)}</span>
+                  <span class="text-xs ${plan.popular ? 'text-gray-400' : 'text-gray-500'}">/ month</span>
+                </div>
+                <div class="text-[11px] ${plan.popular ? 'text-emerald-400' : 'text-[#008385]'} font-semibold mt-1">
+                  ${billingCycle === 'annual' ? 'Billed annually • Free domain included' : 'Billed month-to-month'}
+                </div>
+              </div>
+              <ul class="mt-5 space-y-2.5 text-xs sm:text-sm">
+                ${plan.specs.map(s => `
+                  <li class="flex items-center gap-2">
+                    <i class="fa-solid fa-circle-check ${plan.popular ? 'text-[#1BDBDB]' : 'text-[#00A4A6]'}"></i>
+                    <span>${s}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+            <button onclick="addToCart('${plan.name}', ${price}, 'hosting')" class="mt-6 w-full py-3 rounded-xl font-extrabold text-xs sm:text-sm transition ${
+              plan.popular
+                ? 'bg-[#00A4A6] hover:bg-[#1BDBDB] hover:text-black text-white'
+                : 'bg-gray-900 hover:bg-[#00A4A6] text-white'
+            }">
+              Add Hosting to Cart
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      const primary = document.getElementById('hosting-plans-grid');
+      const secondary = document.getElementById('hosting-plans-grid-secondary');
+      if (primary) primary.innerHTML = html;
+      if (secondary) secondary.innerHTML = html;
+    }
+
+    function renderHostedSites() {
+      const container = document.getElementById('hosted-sites-list');
+      if (!container) return;
+
+      container.innerHTML = appState.hostedSites.map(site => `
+        <div class="bg-white rounded-3xl border border-gray-200 p-6 shadow-sm hover:shadow-md transition">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                <h4 class="font-display font-extrabold text-lg text-gray-900">${site.name}</h4>
+              </div>
+              <div class="text-xs font-bold text-[#00A4A6] mt-0.5">
+                <i class="fa-solid fa-link mr-1"></i> https://${site.domain}
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">
+              ${site.status}
+            </span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5 mt-4 pt-4 border-t border-gray-100 text-xs">
+            <div class="bg-gray-50 p-2.5 rounded-xl">
+              <span class="text-gray-400 block">Plan</span>
+              <strong class="text-gray-800">${site.plan}</strong>
+            </div>
+            <div class="bg-gray-50 p-2.5 rounded-xl">
+              <span class="text-gray-400 block">Storage</span>
+              <strong class="text-gray-800">${site.storageUsed}</strong>
+            </div>
+            <div class="bg-gray-50 p-2.5 rounded-xl">
+              <span class="text-gray-400 block">SSL / WAF</span>
+              <strong class="text-emerald-600">${site.ssl ? 'TLS 1.3 Active' : 'Pending'}</strong>
+            </div>
+          </div>
+
+          <div class="mt-4 flex flex-wrap items-center gap-2">
+            <button onclick="openSiteInBuilder('${site.name}', '${site.domain}')" class="px-3.5 py-2 rounded-xl bg-[#111111] hover:bg-[#00A4A6] text-white text-xs font-bold transition">
+              <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Edit in Builder CMS
+            </button>
+            <button onclick="showToast('Created instant NVMe snapshot backup for ${site.domain}!')" class="px-3.5 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 text-xs font-bold transition">
+              <i class="fa-solid fa-cloud-arrow-up mr-1"></i> Backup Now
+            </button>
+            <button onclick="toggleSiteSsl('${site.id}')" class="px-3.5 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 text-[#008385] text-xs font-bold transition">
+              <i class="fa-solid fa-lock mr-1"></i> ${site.ssl ? 'Renew SSL' : 'Enable SSL'}
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleSiteSsl(siteId) {
+      const site = appState.hostedSites.find(s => s.id === siteId);
+      if (site) {
+        site.ssl = true;
+        saveState();
+        renderHostedSites();
+        showToast(`Auto-SSL certificate verified & renewed for ${site.domain}`);
+      }
+    }
+
+    function deployNewSiteModal() {
+      const domain = appState.domains[0]?.name || 'new-cloud-app.com';
+      const newSite = {
+        id: 'site-' + Date.now(),
+        name: 'Cloud Venture #' + (appState.hostedSites.length + 1),
+        domain: domain,
+        plan: 'Deluxe NVMe Cloud',
+        runtime: 'Node.js 20 + Edge CDN',
+        ssl: true,
+        storageUsed: '0.4 GB',
+        bandwidth: '1.2 GB',
+        status: 'Online'
+      };
+      appState.hostedSites.unshift(newSite);
+      saveState();
+      renderHostedSites();
+      showToast(`Provisioned new NVMe cloud container "${newSite.name}" on ${domain}!`);
+    }
+
+    function openSiteInBuilder(siteName, domain) {
+      appState.builder.projectTitle = siteName;
+      appState.builder.connectedDomain = domain;
+      saveState();
+      switchTab('builder');
+      showToast(`Loaded "${siteName}" into Drag-and-Drop Builder CMS`);
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. DOMAIN GENERATOR, IDEA ENGINE & DOMAIN MANAGEMENT
+    // -------------------------------------------------------------------------
+    function triggerHomeDomainSearch(mode = 'search') {
+      const val = document.getElementById('home-domain-input').value.trim();
+      switchTab('domains');
+      switchDomainSubTab('generator');
+      if (val) {
+        document.getElementById('dom-gen-keyword').value = val;
+      }
+      runDomainGenerator(mode === 'ideas');
+    }
+
+    function quickSearchTld(tld) {
+      switchTab('domains');
+      switchDomainSubTab('generator');
+      const kw = document.getElementById('dom-gen-keyword').value.trim() || 'novacloud';
+      document.getElementById('dom-gen-keyword').value = kw.replace(/\.[a-z]+$/i, '') + tld;
+      runDomainGenerator();
+    }
+
+    function presetDomainIdea(seed, industry) {
+      document.getElementById('dom-gen-keyword').value = seed;
+      document.getElementById('dom-gen-industry').value = industry;
+      runDomainGenerator();
+    }
+
+    function switchDomainSubTab(sub) {
+      const genPanel = document.getElementById('domain-panel-generator');
+      const manPanel = document.getElementById('domain-panel-manage');
+      const genBtn = document.getElementById('dom-sub-generator');
+      const manBtn = document.getElementById('dom-sub-manage');
+
+      if (sub === 'generator') {
+        genPanel.classList.remove('hidden');
+        manPanel.classList.add('hidden');
+        genBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-gray-900 shadow-sm transition';
+        manBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-gray-600 hover:text-gray-900 transition';
+      } else {
+        genPanel.classList.add('hidden');
+        manPanel.classList.remove('hidden');
+        manBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-gray-900 shadow-sm transition';
+        genBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-gray-600 hover:text-gray-900 transition';
+        renderRegisteredDomains();
+      }
+    }
+
+    function runDomainGenerator(shuffle = false) {
+      const rawInput = document.getElementById('dom-gen-keyword').value.trim() || 'nova cloud';
+      const industry = document.getElementById('dom-gen-industry').value;
+      const cleanBase = rawInput.toLowerCase().replace(/\.[a-z]{2,6}$/i, '').replace(/[^a-z0-9]/g, '');
+      const words = rawInput.toLowerCase().replace(/\.[a-z]{2,6}$/i, '').split(/\s+/).filter(Boolean);
+      const primaryWord = (words[0] || 'nova').replace(/[^a-z0-9]/g, '');
+      const secondWord = (words[1] || 'hub').replace(/[^a-z0-9]/g, '');
+
+      const prefixes = ['get', 'try', 'use', 'my', 'go', 'neo', 'meta', 'hyper', 'aura', 'zen'];
+      const suffixes = ['hq', 'labs', 'cloud', 'ai', 'flow', 'ly', 'ify', 'base', 'stack', 'forge', 'pulse', 'nest'];
+      const tlds = [
+        { ext: '.com', price: 0.99, renew: 19.99, tag: 'Global Trust Standard' },
+        { ext: '.ai', price: 59.99, renew: 79.99, tag: 'Top Choice for AI & SaaS' },
+        { ext: '.io', price: 29.99, renew: 44.99, tag: 'Developer & Startup Favorite' },
+        { ext: '.co', price: 4.99, renew: 24.99, tag: 'Short & Punchy Brand' },
+        { ext: '.store', price: 1.99, renew: 29.99, tag: 'E-Commerce Conversion Boost' },
+        { ext: '.tech', price: 3.49, renew: 34.99, tag: 'Modern Innovation Identity' }
+      ];
+
+      // Update AI Strategy Tip
+      document.getElementById('strategy-headline').textContent = `AI Naming & SEO Strategy for "${rawInput}" (${industry})`;
+      document.getElementById('strategy-body').textContent =
+        `For ${industry} brands, two-syllable compound names like "${primaryWord}${suffixes[0]}.com" or "${primaryWord}.ai" deliver 38% higher click-through rates and effortless word-of-mouth recall.`;
+
+      const candidates = [];
+      // Exact match suggestions first
+      tlds.forEach((t, i) => {
+        candidates.push({
+          domain: `${cleanBase}${t.ext}`,
+          price: t.price,
+          renew: t.renew,
+          tag: i === 0 ? 'Exact Match Winner' : t.tag,
+          reason: `Direct exact-match domain for "${rawInput}" with instant DNS & Free SSL.`,
+          featured: i === 0
+        });
+      });
+
+      // Creative AI generated brandables
+      const offset = shuffle ? Math.floor(Math.random() * 5) : 0;
+      for (let i = 0; i < 9; i++) {
+        const p = prefixes[(i + offset) % prefixes.length];
+        const s = suffixes[(i * 2 + offset) % suffixes.length];
+        const t = tlds[i % tlds.length];
+        const variant = i % 3 === 0
+          ? `${primaryWord}${s}${t.ext}`
+          : i % 3 === 1
+          ? `${p}${primaryWord}${t.ext}`
+          : `${primaryWord}${secondWord}${s}${t.ext}`;
+
+        candidates.push({
+          domain: variant,
+          price: t.price,
+          renew: t.renew,
+          tag: 'AI Brandable Idea',
+          reason: `Combines "${primaryWord}" with high-converting ${industry} modifier "${i % 3 === 1 ? p : s}".`,
+          featured: false
+        });
+      }
+
+      const grid = document.getElementById('domain-results-grid');
+      grid.innerHTML = candidates.map(item => {
+        const alreadyOwned = appState.domains.some(d => d.name.toLowerCase() === item.domain.toLowerCase());
+        return `
+          <div class="bg-white rounded-2xl p-5 border ${item.featured ? 'border-[#00A4A6] ring-2 ring-[#00A4A6]/20 shadow-md' : 'border-gray-200 shadow-sm'} flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${item.featured ? 'bg-[#00A4A6] text-white' : 'bg-teal-50 text-[#008385]'}">
+                  ${item.tag}
+                </span>
+                <span class="text-[11px] font-bold ${alreadyOwned ? 'text-indigo-600' : 'text-emerald-600'}">
+                  <i class="fa-solid ${alreadyOwned ? 'fa-check-double' : 'fa-circle-check'} mr-1"></i>${alreadyOwned ? 'In Your Account' : 'Available'}
+                </span>
+              </div>
+              <div class="font-display font-extrabold text-lg text-gray-900 break-all">${item.domain}</div>
+              <p class="text-xs text-gray-500 mt-1.5 leading-relaxed">${item.reason}</p>
+            </div>
+
+            <div class="mt-4 pt-3.5 border-t border-gray-100 flex items-center justify-between gap-2">
+              <div>
+                <span class="text-xl font-extrabold text-gray-900">$${item.price.toFixed(2)}</span>
+                <span class="text-[11px] text-gray-400 block">1st yr, then $${item.renew}/yr</span>
+              </div>
+              ${
+                alreadyOwned
+                  ? `<button onclick="manageSpecificDomain('${item.domain}')" class="px-3.5 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 text-xs font-bold transition">Manage DNS</button>`
+                  : `<div class="flex items-center gap-1.5">
+                      <button onclick="registerDomainInstant('${item.domain}')" class="px-3.5 py-2 rounded-xl bg-[#00A4A6] hover:bg-[#008385] text-white text-xs font-bold transition">Register Now</button>
+                      <button onclick="addToCart('${item.domain}', ${item.price}, 'domain')" class="p-2 rounded-xl border border-gray-200 hover:border-[#00A4A6] text-gray-700 text-xs" title="Add to Cart"><i class="fa-solid fa-cart-plus"></i></button>
+                    </div>`
+              }
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function registerDomainInstant(domainName) {
+      if (appState.domains.some(d => d.name === domainName)) {
+        showToast(`${domainName} is already registered in your account!`);
+        return;
+      }
+      const newDom = {
+        id: 'dom-' + Date.now(),
+        name: domainName,
+        registrar: 'NovaDaddy ICANN',
+        expires: '2027-12-16',
+        autoRenew: true,
+        privacy: true,
+        ssl: true,
+        connectedSite: 'Unassigned (Ready for Builder)',
+        nameservers: ['ns1.novadaddy-dns.com', 'ns2.novadaddy-dns.com'],
+        dnsRecords: [
+          { type: 'A', host: '@', value: '104.21.48.192', ttl: '600' },
+          { type: 'CNAME', host: 'www', value: domainName, ttl: '3600' }
+        ]
+      };
+      appState.domains.unshift(newDom);
+      selectedDomainId = newDom.id;
+      saveState();
+      runDomainGenerator();
+      showToast(`Registered ${domainName} with Free WHOIS Privacy & Auto-SSL!`);
+    }
+
+    function manageSpecificDomain(domainName) {
+      const found = appState.domains.find(d => d.name === domainName);
+      if (found) selectedDomainId = found.id;
+      switchDomainSubTab('manage');
+    }
+
+    function renderRegisteredDomains() {
+      const listEl = document.getElementById('registered-domains-list');
+      const inspectorEl = document.getElementById('domain-inspector-panel');
+      if (!listEl || !inspectorEl) return;
+
+      if (!selectedDomainId && appState.domains.length > 0) {
+        selectedDomainId = appState.domains[0].id;
+      }
+
+      listEl.innerHTML = appState.domains.map(d => `
+        <div
+          onclick="selectedDomainId='${d.id}'; renderRegisteredDomains()"
+          class="cursor-pointer p-4 rounded-2xl border transition ${
+            d.id === selectedDomainId
+              ? 'bg-[#111111] text-white border-[#00A4A6] shadow-md'
+              : 'bg-white text-gray-900 border-gray-200 hover:border-[#00A4A6]'
+          }"
+        >
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-sm truncate">${d.name}</span>
+            <span class="text-[10px] px-2 py-0.5 rounded-full ${d.id === selectedDomainId ? 'bg-[#00A4A6] text-white' : 'bg-emerald-50 text-emerald-700'}">Active</span>
+          </div>
+          <div class="text-[11px] ${d.id === selectedDomainId ? 'text-gray-400' : 'text-gray-500'} mt-1">
+            Expires: ${d.expires} • ${d.dnsRecords.length} DNS Records
+          </div>
+        </div>
+      `).join('');
+
+      const active = appState.domains.find(d => d.id === selectedDomainId);
+      if (!active) return;
+
+      inspectorEl.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-gray-200">
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 class="font-display font-extrabold text-xl text-gray-900">${active.name}</h3>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">ICANN Verified</span>
+            </div>
+            <p class="text-xs text-gray-500 mt-1">Connected Website: <strong class="text-gray-800">${active.connectedSite}</strong></p>
+          </div>
+          <button onclick="openSiteInBuilder('${active.connectedSite}', '${active.name}')" class="px-4 py-2 rounded-xl bg-[#00A4A6] hover:bg-[#008385] text-white text-xs font-bold transition self-start">
+            <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Build Site on This Domain
+          </button>
+        </div>
+
+        <!-- Toggles: Auto-Renew, Privacy, SSL -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 my-5">
+          <div class="p-3.5 rounded-2xl bg-gray-50 border border-gray-200 flex items-center justify-between">
+            <div>
+              <div class="text-xs font-bold text-gray-900">Auto-Renew</div>
+              <div class="text-[11px] text-gray-500">${active.autoRenew ? 'Enabled' : 'Off'}</div>
+            </div>
+            <button onclick="toggleDomainProp('${active.id}', 'autoRenew')" class="w-11 h-6 rounded-full transition ${active.autoRenew ? 'bg-[#00A4A6]' : 'bg-gray-300'} relative">
+              <span class="block w-4 h-4 rounded-full bg-white transition transform ${active.autoRenew ? 'translate-x-6' : 'translate-x-1'}"></span>
+            </button>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-gray-50 border border-gray-200 flex items-center justify-between">
+            <div>
+              <div class="text-xs font-bold text-gray-900">WHOIS Privacy</div>
+              <div class="text-[11px] text-gray-500">${active.privacy ? 'Protected' : 'Public'}</div>
+            </div>
+            <button onclick="toggleDomainProp('${active.id}', 'privacy')" class="w-11 h-6 rounded-full transition ${active.privacy ? 'bg-[#00A4A6]' : 'bg-gray-300'} relative">
+              <span class="block w-4 h-4 rounded-full bg-white transition transform ${active.privacy ? 'translate-x-6' : 'translate-x-1'}"></span>
+            </button>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-gray-50 border border-gray-200 flex items-center justify-between">
+            <div>
+              <div class="text-xs font-bold text-gray-900">Free Edge SSL</div>
+              <div class="text-[11px] text-emerald-600 font-semibold">${active.ssl ? 'TLS 1.3 Active' : 'Disabled'}</div>
+            </div>
+            <button onclick="toggleDomainProp('${active.id}', 'ssl')" class="w-11 h-6 rounded-full transition ${active.ssl ? 'bg-emerald-500' : 'bg-gray-300'} relative">
+              <span class="block w-4 h-4 rounded-full bg-white transition transform ${active.ssl ? 'translate-x-6' : 'translate-x-1'}"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Nameservers -->
+        <div class="mb-6">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-gray-500 mb-2">Authoritative Nameservers</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <input type="text" value="${active.nameservers[0]}" onchange="updateNameserver('${active.id}', 0, this.value)" class="px-3.5 py-2 rounded-xl border border-gray-300 text-xs font-mono bg-gray-50" />
+            <input type="text" value="${active.nameservers[1]}" onchange="updateNameserver('${active.id}', 1, this.value)" class="px-3.5 py-2 rounded-xl border border-gray-300 text-xs font-mono bg-gray-50" />
+          </div>
+        </div>
+
+        <!-- DNS Zone Editor -->
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-gray-500">DNS Zone Records (A, CNAME, MX, TXT)</h4>
+            <button onclick="addDnsRecord('${active.id}')" class="px-3 py-1.5 rounded-lg bg-gray-900 hover:bg-[#00A4A6] text-white text-xs font-bold transition">+ Add Record</button>
+          </div>
+          <div class="overflow-x-auto border border-gray-200 rounded-2xl">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-gray-50 border-b border-gray-200 text-gray-600">
+                <tr>
+                  <th class="py-2.5 px-3">Type</th>
+                  <th class="py-2.5 px-3">Host</th>
+                  <th class="py-2.5 px-3">Value / Points To</th>
+                  <th class="py-2.5 px-3">TTL</th>
+                  <th class="py-2.5 px-3 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-100">
+                ${active.dnsRecords.map((rec, rIdx) => `
+                  <tr>
+                    <td class="py-2.5 px-3 font-extrabold text-[#008385]">${rec.type}</td>
+                    <td class="py-2.5 px-3 font-mono">${rec.host}</td>
+                    <td class="py-2.5 px-3 font-mono text-gray-700">${rec.value}</td>
+                    <td class="py-2.5 px-3 text-gray-500">${rec.ttl}s</td>
+                    <td class="py-2.5 px-3 text-right">
+                      <button onclick="deleteDnsRecord('${active.id}', ${rIdx})" class="text-rose-500 hover:text-rose-700 font-bold"><i class="fa-solid fa-trash"></i></button>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleDomainProp(domId, prop) {
+      const dom = appState.domains.find(d => d.id === domId);
+      if (dom) {
+        dom[prop] = !dom[prop];
+        saveState();
+        renderRegisteredDomains();
+        showToast(`Updated ${prop} setting for ${dom.name}`);
+      }
+    }
+
+    function updateNameserver(domId, idx, val) {
+      const dom = appState.domains.find(d => d.id === domId);
+      if (dom && val.trim()) {
+        dom.nameservers[idx] = val.trim();
+        saveState();
+        showToast(`Nameserver #${idx + 1} updated for ${dom.name}`);
+      }
+    }
+
+    function addDnsRecord(domId) {
+      const dom = appState.domains.find(d => d.id === domId);
+      if (!dom) return;
+      dom.dnsRecords.push({
+        type: 'CNAME',
+        host: 'app',
+        value: 'edge.novadaddy-cloud.com',
+        ttl: '600'
+      });
+      saveState();
+      renderRegisteredDomains();
+      showToast(`Added CNAME record "app" to ${dom.name}`);
+    }
+
+    function deleteDnsRecord(domId, rIdx) {
+      const dom = appState.domains.find(d => d.id === domId);
+      if (!dom) return;
+      dom.dnsRecords.splice(rIdx, 1);
+      saveState();
+      renderRegisteredDomains();
+      showToast('DNS record removed');
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. 250 ANIMATED WEBSITE TEMPLATES (TEMPLATEMO & THEMEFOREST COLLECTION)
+    // -------------------------------------------------------------------------
+    const TEMPLATE_CATEGORIES = [
+      'All', 'SaaS & AI', 'E-Commerce', 'Creative Agency', 'Portfolio',
+      'Restaurant & Cafe', 'Real Estate', 'Medical & Health', 'Education', 'Crypto & Web3', 'Editorial Blog'
+    ];
+
+    const CURATED_SEEDS = [
+      { name: 'Lantern River Showcase', source: 'TemplateMo', cat: 'Creative Agency', primary: '#00A4A6', dark: '#0F172A' },
+      { name: 'Celadon SaaS Cloud', source: 'TemplateMo', cat: 'SaaS & AI', primary: '#10B981', dark: '#064E3B' },
+      { name: 'Machina Sci-Fi Lab', source: 'TemplateMo', cat: 'SaaS & AI', primary: '#6366F1', dark: '#1E1B4B' },
+      { name: 'Kinetic Motion Studio', source: 'TemplateMo', cat: 'Portfolio', primary: '#EC4899', dark: '#18181B' },
+      { name: 'Neural Glass AI', source: 'TemplateMo', cat: 'SaaS & AI', primary: '#06B6D4', dark: '#083344' },
+      { name: 'HexaShop Commerce', source: 'TemplateMo', cat: 'E-Commerce', primary: '#F59E0B', dark: '#1C1917' },
+      { name: 'Maison Doree Bistro', source: 'TemplateMo', cat: 'Restaurant & Cafe', primary: '#D97706', dark: '#292524' },
+      { name: 'Villa Estate Luxe', source: 'TemplateMo', cat: 'Real Estate', primary: '#0D9488', dark: '#111827' },
+      { name: 'MediCare Pulse Clinic', source: 'TemplateMo', cat: 'Medical & Health', primary: '#0284C7', dark: '#0C4A6E' },
+      { name: 'EduSpark Academy', source: 'TemplateMo', cat: 'Education', primary: '#7C3AED', dark: '#2E1065' },
+      { name: 'Avada Corporate Pro', source: 'ThemeForest', cat: 'Creative Agency', primary: '#00A4A6', dark: '#111111' },
+      { name: 'Porto Mega Store', source: 'ThemeForest', cat: 'E-Commerce', primary: '#2563EB', dark: '#0F172A' },
+      { name: 'BeTheme Multiverse', source: 'ThemeForest', cat: 'SaaS & AI', primary: '#8B5CF6', dark: '#1E1B4B' },
+      { name: 'Flatsome Woo Studio', source: 'ThemeForest', cat: 'E-Commerce', primary: '#E11D48', dark: '#18181B' },
+      { name: 'The7 Creative Grid', source: 'ThemeForest', cat: 'Portfolio', primary: '#14B8A6', dark: '#111827' },
+      { name: 'Enfold Minimal Press', source: 'ThemeForest', cat: 'Editorial Blog', primary: '#475569', dark: '#0F172A' },
+      { name: 'Salient Kinetic Folio', source: 'ThemeForest', cat: 'Portfolio', primary: '#F97316', dark: '#1C1917' },
+      { name: 'Bridge Interactive 3D', source: 'ThemeForest', cat: 'Creative Agency', primary: '#06B6D4', dark: '#090D16' },
+      { name: 'Uncode Pixel Craft', source: 'ThemeForest', cat: 'Portfolio', primary: '#EC4899', dark: '#1F2937' },
+      { name: 'WoodMart Retail Hub', source: 'ThemeForest', cat: 'E-Commerce', primary: '#16A34A', dark: '#14532D' },
+      { name: 'Houzez Property Pro', source: 'ThemeForest', cat: 'Real Estate', primary: '#0284C7', dark: '#0F172A' },
+      { name: 'Crypton ChainX Web3', source: 'ThemeForest', cat: 'Crypto & Web3', primary: '#A855F7', dark: '#09090B' },
+      { name: 'Soledad Magazine X', source: 'ThemeForest', cat: 'Editorial Blog', primary: '#DC2626', dark: '#18181B' },
+      { name: 'Astra Growth Engine', source: 'ThemeForest', cat: 'SaaS & AI', primary: '#00A4A6', dark: '#111111' },
+      { name: 'NexaVerse Metaverse', source: 'TemplateMo', cat: 'Crypto & Web3', primary: '#3B82F6', dark: '#090D16' }
+    ];
+
+    const ADJECTIVES = ['Aura', 'Vortex', 'Prism', 'Zenith', 'Nova', 'Apex', 'Echo', 'Pulse', 'Velox', 'Lumina'];
+    const NOUNS = ['Flow', 'Grid', 'Spark', 'Sphere', 'Core', 'Wave', 'Craft', 'Studio', 'Edge', 'Shift'];
+    const ANIM_EFFECTS = ['Parallax Float', 'Kinetic Hero', 'Morphing Cards', '3D Tilt Grid', 'Staggered Reveal'];
+
+    // Generate exact 250 distinct, uniquely named animated templates
+    const ALL_250_TEMPLATES = Array.from({ length: 250 }, (_, idx) => {
+      if (idx < CURATED_SEEDS.length) {
+        const s = CURATED_SEEDS[idx];
+        return {
+          id: idx + 1,
+          code: `#${String(idx + 1).padStart(3, '0')}`,
+          name: s.name,
+          source: s.source,
+          category: s.cat,
+          primary: s.primary,
+          dark: s.dark,
+          animType: ANIM_EFFECTS[idx % ANIM_EFFECTS.length]
+        };
+      }
+      const adj = ADJECTIVES[idx % ADJECTIVES.length];
+      const noun = NOUNS[Math.floor(idx / 10) % NOUNS.length];
+      const cat = TEMPLATE_CATEGORIES[1 + (idx % (TEMPLATE_CATEGORIES.length - 1))];
+      const source = idx % 2 === 0 ? 'TemplateMo' : 'ThemeForest';
+      const palettes = [
+        { primary: '#00A4A6', dark: '#111111' },
+        { primary: '#6366F1', dark: '#0F172A' },
+        { primary: '#10B981', dark: '#064E3B' },
+        { primary: '#EC4899', dark: '#18181B' },
+        { primary: '#F59E0B', dark: '#1C1917' },
+        { primary: '#06B6D4', dark: '#083344' }
+      ];
+      const pal = palettes[idx % palettes.length];
+      return {
+        id: idx + 1,
+        code: `#${String(idx + 1).padStart(3, '0')}`,
+        name: `${adj}${noun} ${cat.split(' ')[0]} v${(idx % 5) + 1}`,
+        source,
+        category: cat,
+        primary: pal.primary,
+        dark: pal.dark,
+        animType: ANIM_EFFECTS[idx % ANIM_EFFECTS.length]
+      };
+    });
+
+    function renderTemplateCategories() {
+      const container = document.getElementById('tpl-category-pills');
+      if (!container) return;
+      container.innerHTML = TEMPLATE_CATEGORIES.map(cat => `
+        <button
+          onclick="tplCategory='${cat}'; tplPage=1; filterTemplates()"
+          class="px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition ${
+            tplCategory === cat
+              ? 'bg-[#111111] text-white shadow-sm'
+              : 'bg-white border border-gray-200 text-gray-700 hover:border-[#00A4A6]'
+          }"
+        >
+          ${cat}
+        </button>
+      `).join('');
+    }
+
+    function filterTemplates() {
+      renderTemplateCategories();
+      const query = (document.getElementById('tpl-search-input')?.value || '').toLowerCase().trim();
+      const sourceFilter = document.getElementById('tpl-source-filter')?.value || 'ALL';
+
+      const filtered = ALL_250_TEMPLATES.filter(t => {
+        const matchesCat = tplCategory === 'All' || t.category === tplCategory;
+        const matchesSource = sourceFilter === 'ALL' || t.source === sourceFilter;
+        const matchesQuery = !query || t.name.toLowerCase().includes(query) || t.category.toLowerCase().includes(query) || t.code.includes(query);
+        return matchesCat && matchesSource && matchesQuery;
+      });
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / TPL_PER_PAGE));
+      if (tplPage > totalPages) tplPage = 1;
+
+      const startIdx = (tplPage - 1) * TPL_PER_PAGE;
+      const pageItems = filtered.slice(startIdx, startIdx + TPL_PER_PAGE);
+
+      document.getElementById('tpl-total-count').textContent = filtered.length;
+      document.getElementById('tpl-showing-range').textContent = filtered.length === 0
+        ? '0'
+        : `${startIdx + 1}–${Math.min(startIdx + TPL_PER_PAGE, filtered.length)}`;
+
+      const grid = document.getElementById('templates-gallery-grid');
+      grid.innerHTML = pageItems.map(tpl => `
+        <div class="group bg-white rounded-3xl border border-gray-200 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+          <!-- Live Animated Mini-Browser Artwork -->
+          <div class="relative h-44 p-4 overflow-hidden anim-scanline flex flex-col justify-between" style="background: linear-gradient(135deg, ${tpl.dark}, ${tpl.primary});">
+            <div class="flex items-center justify-between z-10">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-black/45 text-white backdrop-blur-sm">
+                ${tpl.source} ${tpl.code}
+              </span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/20 text-white">
+                <i class="fa-solid fa-bolt mr-1"></i>${tpl.animType}
+              </span>
+            </div>
+
+            <!-- Animated Wireframe Preview Elements -->
+            <div class="relative z-10 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-3 anim-float">
+              <div class="w-2/3 h-2.5 bg-white rounded-full mb-2"></div>
+              <div class="w-1/2 h-2 bg-white/60 rounded-full mb-3"></div>
+              <div class="grid grid-cols-3 gap-1.5">
+                <div class="h-7 rounded-lg bg-white/20"></div>
+                <div class="h-7 rounded-lg bg-white/30"></div>
+                <div class="h-7 rounded-lg bg-white/20"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Template Info & Builder Import Actions -->
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="text-[11px] font-bold text-[#00A4A6]">${tpl.category}</div>
+              <h3 class="font-display font-extrabold text-base text-gray-900 mt-0.5 group-hover:text-[#008385] transition">${tpl.name}</h3>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-gray-100 flex items-center gap-2">
+              <button onclick="previewTemplateModal(${tpl.id})" class="flex-1 py-2 px-3 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 text-xs font-bold transition">
+                <i class="fa-solid fa-eye mr-1"></i> Preview
+              </button>
+              <button onclick="importTemplateToBuilder(${tpl.id})" class="flex-1 py-2 px-3 rounded-xl bg-[#00A4A6] hover:bg-[#008385] text-white text-xs font-bold transition shadow-sm">
+                <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Edit in CMS
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      // Render Pagination Buttons
+      const paginationHtml = Array.from({ length: totalPages }, (_, i) => i + 1).map(p => `
+        <button
+          onclick="tplPage=${p}; filterTemplates(); window.scrollTo({top: 120, behavior:'smooth'})"
+          class="w-8 h-8 rounded-xl text-xs font-bold transition ${
+            p === tplPage ? 'bg-[#00A4A6] text-white shadow' : 'bg-white border border-gray-200 text-gray-700 hover:border-[#00A4A6]'
+          }"
+        >${p}</button>
+      `).join('');
+
+      document.getElementById('tpl-pagination-top').innerHTML = paginationHtml;
+      document.getElementById('tpl-pagination-bottom').innerHTML = paginationHtml;
+    }
+
+    function previewTemplateModal(tplId) {
+      const tpl = ALL_250_TEMPLATES.find(t => t.id === tplId);
+      if (!tpl) return;
+
+      document.getElementById('modal-tpl-source').textContent = `${tpl.source} ${tpl.code}`;
+      document.getElementById('modal-tpl-name').textContent = tpl.name;
+      document.getElementById('modal-tpl-meta').textContent = `${tpl.category} • ${tpl.animType} • Responsive HTML5 + CMS Ready`;
+      document.getElementById('modal-tpl-edit-btn').onclick = () => {
+        closeModal('template-preview-modal');
+        importTemplateToBuilder(tpl.id);
+      };
+
+      document.getElementById('modal-tpl-body').innerHTML = `
+        <div class="rounded-2xl overflow-hidden border border-gray-200 shadow-lg bg-white">
+          <div class="p-8 sm:p-12 text-white" style="background: linear-gradient(135deg, ${tpl.dark}, ${tpl.primary});">
+            <span class="px-3 py-1 rounded-full bg-white/15 text-xs font-bold">${tpl.category} • ${tpl.animType}</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold mt-4 anim-float">${tpl.name}</h2>
+            <p class="text-white/85 mt-3 max-w-xl text-sm sm:text-base">
+              Fully animated responsive template curated from ${tpl.source}. Import this layout into the NovaDaddy Drag-and-Drop Builder to customize headlines, videos, and blocks.
+            </p>
+            <div class="mt-6 flex gap-3">
+              <button onclick="closeModal('template-preview-modal'); importTemplateToBuilder(${tpl.id})" class="px-5 py-3 rounded-xl bg-white text-gray-900 font-extrabold text-xs sm:text-sm shadow">
+                Customize in Builder CMS
+              </button>
+            </div>
+          </div>
+          <div class="p-6 grid grid-cols-1 sm:grid-cols-3 gap-4 bg-white">
+            <div class="p-4 rounded-2xl bg-gray-50 border border-gray-200">
+              <div class="font-bold text-gray-900 text-sm">Animated Hero & Cards</div>
+              <p class="text-xs text-gray-500 mt-1">Hardware-accelerated CSS3 keyframe animations built in.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-gray-50 border border-gray-200">
+              <div class="font-bold text-gray-900 text-sm">1-Click Domain Binding</div>
+              <p class="text-xs text-gray-500 mt-1">Publish directly to any registered .COM or .AI domain.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-gray-50 border border-gray-200">
+              <div class="font-bold text-gray-900 text-sm">AI Co-Pilot Compatible</div>
+              <p class="text-xs text-gray-500 mt-1">Use chat prompts to rewrite copy or add new blocks.</p>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('template-preview-modal').classList.remove('hidden');
+    }
+
+    function importTemplateToBuilder(tplId) {
+      const tpl = ALL_250_TEMPLATES.find(t => t.id === tplId);
+      if (!tpl) return;
+
+      appState.builder.projectTitle = tpl.name;
+      appState.builder.templateSource = `${tpl.source} ${tpl.code}`;
+      appState.builder.primaryColor = tpl.primary;
+      appState.builder.darkColor = tpl.dark;
+      appState.builder.sections[0].badge = `${tpl.category.toUpperCase()} • ${tpl.animType.toUpperCase()}`;
+      appState.builder.sections[0].title = `Welcome to ${tpl.name}`;
+      appState.builder.sections[0].subtitle = `Built with ${tpl.source} ${tpl.code}. Click any text to edit inline or ask the AI Co-Pilot to customize sections.`;
+
+      saveState();
+      switchTab('builder');
+      appendAiMessage('ai', `I've loaded <strong>${tpl.name}</strong> (${tpl.source} ${tpl.code}) with its ${tpl.animType} styling into your Drag-and-Drop Builder! What would you like to customize next?`);
+      showToast(`Imported "${tpl.name}" into Drag-and-Drop Builder CMS!`);
+    }
+
+    // -------------------------------------------------------------------------
+    // 7. DRAG-AND-DROP WEBSITE BUILDER CMS + AI CHAT CO-PILOT
+    // -------------------------------------------------------------------------
+    const BUILDER_BLOCK_PALETTE = [
+      { type: 'hero', label: 'Animated Hero Banner', icon: 'fa-star' },
+      { type: 'features', label: '3-Column Feature Grid', icon: 'fa-table-cells-large' },
+      { type: 'video', label: 'Pixabay Video Section', icon: 'fa-film' },
+      { type: 'pricing', label: 'Pricing Table Block', icon: 'fa-tags' },
+      { type: 'testimonials', label: 'Customer Reviews', icon: 'fa-quote-left' },
+      { type: 'contact', label: 'Lead Contact Form', icon: 'fa-envelope' }
+    ];
+
+    function renderBuilderPalette() {
+      const el = document.getElementById('draggable-blocks-palette');
+      if (!el) return;
+      el.innerHTML = BUILDER_BLOCK_PALETTE.map(b => `
+        <div
+          draggable="true"
+          ondragstart="handleBlockDragStart(event, '${b.type}')"
+          onclick="addBuilderSection('${b.type}')"
+          class="cursor-grab active:cursor-grabbing p-2.5 rounded-xl border border-gray-200 bg-gray-50 hover:bg-teal-50 hover:border-[#00A4A6] flex items-center justify-between gap-2 text-xs font-bold text-gray-800 transition"
+        >
+          <span class="flex items-center gap-2 truncate"><i class="fa-solid ${b.icon} text-[#00A4A6]"></i> ${b.label}</span>
+          <i class="fa-solid fa-plus text-[10px] text-gray-400"></i>
+        </div>
+      `).join('');
+    }
+
+    let draggedBlockType = null;
+    function handleBlockDragStart(e, type) {
+      draggedBlockType = type;
+      e.dataTransfer.setData('text/plain', type);
+    }
+    function handleCanvasDragOver(e) {
+      e.preventDefault();
+      document.getElementById('builder-canvas-wrapper').classList.add('drag-over');
+    }
+    function handleCanvasDragLeave(e) {
+      document.getElementById('builder-canvas-wrapper').classList.remove('drag-over');
+    }
+    function handleCanvasDrop(e) {
+      e.preventDefault();
+      document.getElementById('builder-canvas-wrapper').classList.remove('drag-over');
+      const type = e.dataTransfer.getData('text/plain') || draggedBlockType;
+      if (type) {
+        addBuilderSection(type);
+        draggedBlockType = null;
+      }
+    }
+
+    function createSectionData(type) {
+      const id = 'sec-' + Date.now() + '-' + Math.floor(Math.random() * 100);
+      if (type === 'hero') {
+        return {
+          id, type: 'hero',
+          badge: 'NEW HERO SECTION',
+          title: 'Build Faster With Modular Cloud Blocks',
+          subtitle: 'Click this text directly to edit inline, or drag sections up and down to organize your page flow.',
+          ctaText: 'Get Started Now',
+          secondaryCta: 'Learn More',
+          darkTheme: true,
+          animation: 'anim-float'
+        };
+      }
+      if (type === 'video') {
+        return {
+          id, type: 'video',
+          badge: 'HD PIXABAY MOTION',
+          title: 'Experience Next-Gen Cloud Performance',
+          subtitle: 'Embedded autoplaying HD video section ready for product demos and brand storytelling.',
+          videoUrl: 'https://cdn.pixabay.com/video/2023/10/19/185726-876210695_large.mp4',
+          darkTheme: true,
+          animation: ''
+        };
+      }
+      if (type === 'pricing') {
+        return {
+          id, type: 'pricing',
+          badge: 'PLANS & PACKAGES',
+          title: 'Flexible Pricing for Every Stage',
+          subtitle: 'Start free and upgrade seamlessly as your traffic grows.',
+          darkTheme: false,
+          animation: ''
+        };
+      }
+      if (type === 'testimonials') {
+        return {
+          id, type: 'testimonials',
+          badge: 'TRUSTED WORLDWIDE',
+          title: 'Loved by 45,000+ Founders & Agencies',
+          subtitle: '“NovaDaddy replaced 4 separate subscriptions for our agency. Domains, hosting, and AI site edits in one dashboard.” — Sarah Jenkins, CEO at Velox',
+          darkTheme: false,
+          animation: ''
+        };
+      }
+      if (type === 'contact') {
+        return {
+          id, type: 'contact',
+          badge: 'GET IN TOUCH',
+          title: 'Ready to Launch Your Project?',
+          subtitle: 'Send us a message and our cloud architects will respond within 15 minutes.',
+          ctaText: 'Send Message',
+          darkTheme: false,
+          animation: ''
+        };
+      }
+      return {
+        id, type: 'features',
+        badge: 'CORE CAPABILITIES',
+        title: 'Everything Built Into One Platform',
+        subtitle: 'High-converting blocks designed with responsive grids and crisp typography.',
+        items: [
+          { icon: 'fa-bolt', heading: 'Instant Edge Deploy', text: 'Push updates globally in under 2 seconds.' },
+          { icon: 'fa-mobile-screen', heading: '100% Mobile Adaptive', text: 'Looks sharp on phones, tablets, and 4K displays.' },
+          { icon: 'fa-wand-magic-sparkles', heading: 'AI Content Assist', text: 'Generate SEO headlines with a single prompt.' }
+        ],
+        darkTheme: false,
+        animation: ''
+      };
+    }
+
+    function addBuilderSection(type) {
+      const sec = createSectionData(type);
+      appState.builder.sections.push(sec);
+      selectedBuilderSectionId = sec.id;
+      saveState();
+      renderBuilderCanvas();
+      renderBlockInspector();
+      showToast(`Added "${type.toUpperCase()}" section to canvas`);
+    }
+
+    function moveBuilderSection(idx, dir) {
+      const arr = appState.builder.sections;
+      const targetIdx = idx + dir;
+      if (targetIdx < 0 || targetIdx >= arr.length) return;
+      [arr[idx], arr[targetIdx]] = [arr[targetIdx], arr[idx]];
+      saveState();
+      renderBuilderCanvas();
+    }
+
+    function deleteBuilderSection(idx) {
+      if (appState.builder.sections.length <= 1) {
+        showToast('Canvas must keep at least 1 section', 'info');
+        return;
+      }
+      appState.builder.sections.splice(idx, 1);
+      selectedBuilderSectionId = appState.builder.sections[0]?.id || null;
+      saveState();
+      renderBuilderCanvas();
+      renderBlockInspector();
+    }
+
+    function updateInlineSectionField(secId, field, value) {
+      const sec = appState.builder.sections.find(s => s.id === secId);
+      if (sec) {
+        sec[field] = value;
+        saveState();
+      }
+    }
+
+    function renderBuilderCanvas() {
+      const container = document.getElementById('builder-canvas-sections');
+      const titleEl = document.getElementById('builder-project-title');
+      const badgeEl = document.getElementById('builder-template-badge');
+      const urlEl = document.getElementById('canvas-browser-url');
+      if (!container) return;
+
+      const b = appState.builder;
+      titleEl.textContent = b.projectTitle;
+      badgeEl.textContent = b.templateSource;
+      urlEl.textContent = `https://${b.connectedDomain}`;
+
+      container.innerHTML = b.sections.map((sec, idx) => {
+        const isSelected = sec.id === selectedBuilderSectionId;
+        const bgStyle = sec.darkTheme
+          ? `background: linear-gradient(135deg, ${b.darkColor}, #1E293B); color: #FFFFFF;`
+          : `background: ${b.bgColor}; color: #111827;`;
+
+        const controlsOverlay = `
+          <div class="opacity-0 group-hover:opacity-100 transition absolute top-3 right-3 z-20 flex items-center gap-1 bg-black/80 backdrop-blur-md text-white px-2 py-1 rounded-xl text-[11px] shadow">
+            <span class="px-1.5 font-bold uppercase text-[#1BDBDB]">${sec.type}</span>
+            <button onclick="event.stopPropagation(); moveBuilderSection(${idx}, -1)" class="p-1 hover:text-[#1BDBDB]" title="Move Up"><i class="fa-solid fa-arrow-up"></i></button>
+            <button onclick="event.stopPropagation(); moveBuilderSection(${idx}, 1)" class="p-1 hover:text-[#1BDBDB]" title="Move Down"><i class="fa-solid fa-arrow-down"></i></button>
+            <button onclick="event.stopPropagation(); deleteBuilderSection(${idx})" class="p-1 hover:text-rose-400" title="Remove"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        `;
+
+        let innerHtml = '';
+        if (sec.type === 'hero') {
+          innerHtml = `
+            <div class="py-14 px-6 sm:px-12 text-center max-w-3xl mx-auto ${sec.animation || ''}">
+              <span contenteditable="true" onblur="updateInlineSectionField('${sec.id}', 'badge', this.innerText)" class="inline-block px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wider mb-4" style="background:${b.primaryColor}25; color:${sec.darkTheme ? '#1BDBDB' : b.primaryColor}">
+                ${sec.badge}
+              </span>
+              <h1 contenteditable="true" onblur="updateInlineSectionField('${sec.id}', 'title', this.innerText)" class="font-display text-3xl sm:text-5xl font-extrabold leading-tight outline-none">
+                ${sec.title}
+              </h1>
+              <p contenteditable="true" onblur="updateInlineSectionField('${sec.id}', 'subtitle', this.innerText)" class="mt-4 text-sm sm:text-base ${sec.darkTheme ? 'text-gray-300' : 'text-gray-600'} outline-none">
+                ${sec.subtitle}
+              </p>
+              <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+                <span contenteditable="true" onblur="updateInlineSectionField('${sec.id}', 'ctaText', this.innerText)" class="px-6 py-3 rounded-xl font-extrabold text-xs sm:text-sm text-white shadow-lg cursor-text" style="background:${b.primaryColor}">
+                  ${sec.ctaText || 'Get Started'}
+                </span>
+                <span contenteditable="true" onblur="updateInlineSectionField('${sec.id}', 'secondaryCta', this.innerText)" class="px-6 py-3 rounded-xl font-bold text-xs sm:text-sm border ${sec.darkTheme ? 'border-white/25 text-white' : 'border-gray-300 text-gray-800'} cursor-text">
+                  ${sec.secondaryCta || 'Learn More'}
+                </span>
+              </div>
+            </div>
+          `;
+        } else if (sec.type === 'video') {
+          innerHtml = `
+            <div class="py-12 px-6 sm:px-10 max-w-4xl mx-auto">
+              <div class="text-center mb-6">
+                <span class="text-[11px] font-extrabold uppercase tracking-widest" style="color:${b.primaryColor}">${sec.badge}</span>
+                <h2 contenteditable="true" onblur="updateInlineSectionField('${sec.id}', 'title', this.innerText)" class="font-display text-2xl sm:text-3xl font-extrabold mt-1 outline-none">${sec.title}</h2>
+                <p contenteditable="true" onblur="updateInlineSectionField('${sec.id}', 'subtitle', this.innerText)" class="text-xs sm:text-sm ${sec.darkTheme ? 'text-gray-300' : 'text-gray-600'} mt-1 outline-none">${sec.subtitle}</p>
+              </div>
+              <div class="rounded-2xl overflow-hidden shadow-xl border border-white/15 aspect-video bg-black">
+                <video src="${sec.videoUrl || 'https://cdn.pixabay.com/video/2020/05/25/40130-424930032_large.mp4'}" autoplay muted loop playsinline class="w-full h-full object-cover"></video>
+              </div>
+            </div>
+          `;
+        } else if (sec.type === 'pricing') {
+          innerHtml = `
+            <div class="py-12 px-6 sm:px-10 max-w-4xl mx-auto">
+              <div class="text-center mb-8">
+                <span class="text-[11px] font-extrabold uppercase tracking-widest" style="color:${b.primaryColor}">${sec.badge}</span>
+                <h2 contenteditable="true" onblur="updateInlineSectionField('${sec.id}', 'title', this.innerText)" class="font-display text-2xl sm:text-3xl font-extrabold mt-1 outline-none">${sec.title}</h2>
+                <p contenteditable="true" onblur="updateInlineSectionField('${sec.id}', 'subtitle', this.innerText)" class="text-xs sm:text-sm ${sec.darkTheme ? 'text-gray-300' : 'text-gray-600'} mt-1 outline-none">${sec.subtitle}</p>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                ${['Starter $9/mo', 'Growth $29/mo', 'Scale $79/mo'].map((tier, tIdx) => `
+                  <div class="p-5 rounded-2xl border ${tIdx === 1 ? 'ring-2 shadow-md' : ''} ${sec.darkTheme ? 'bg-white/5 border-white/15' : 'bg-gray-50 border-gray-200'}" style="${tIdx === 1 ? `border-color:${b.primaryColor}` : ''}">
+                    <div class="font-extrabold text-base">${tier}</div>
+                    <p class="text-xs ${sec.darkTheme ? 'text-gray-400' : 'text-gray-500'} mt-1">Full NVMe Cloud + SSL + AI Editor</p>
+                    <div class="mt-4 py-2 text-center rounded-xl text-xs font-bold text-white" style="background:${b.primaryColor}">Select Plan</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        } else if (sec.type === 'testimonials') {
+          innerHtml = `
+            <div class="py-12 px-6 sm:px-10 max-w-3xl mx-auto text-center">
+              <span class="text-[11px] font-extrabold uppercase tracking-widest" style="color:${b.primaryColor}">${sec.badge}</span>
+              <h2 contenteditable="true" onblur="updateInlineSectionField('${sec.id}', 'title', this.innerText)" class="font-display text-2xl sm:text-3xl font-extrabold mt-1 outline-none">${sec.title}</h2>
+              <blockquote contenteditable="true" onblur="updateInlineSectionField('${sec.id}', 'subtitle', this.innerText)" class="mt-5 p-6 rounded-2xl italic text-sm sm:text-base ${sec.darkTheme ? 'bg-white/5 text-gray-200' : 'bg-gray-50 text-gray-700 border border-gray-200'} outline-none">
+                ${sec.subtitle}
+              </blockquote>
+            </div>
+          `;
+        } else if (sec.type === 'contact') {
+          innerHtml = `
+            <div class="py-12 px-6 sm:px-10 max-w-xl mx-auto">
+              <div class="text-center mb-6">
+                <span class="text-[11px] font-extrabold uppercase tracking-widest" style="color:${b.primaryColor}">${sec.badge}</span>
+                <h2 contenteditable="true" onblur="updateInlineSectionField('${sec.id}', 'title', this.innerText)" class="font-display text-2xl sm:text-3xl font-extrabold mt-1 outline-none">${sec.title}</h2>
+                <p contenteditable="true" onblur="updateInlineSectionField('${sec.id}', 'subtitle', this.innerText)" class="text-xs sm:text-sm ${sec.darkTheme ? 'text-gray-300' : 'text-gray-600'} mt-1 outline-none">${sec.subtitle}</p>
+              </div>
+              <div class="space-y-3">
+                <input type="text" placeholder="Your Full Name" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-gray-900 text-xs bg-white" />
+                <input type="email" placeholder="Work Email Address" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-gray-900 text-xs bg-white" />
+                <button type="button" onclick="showToast('Demo form submission captured!')" class="w-full py-3 rounded-xl font-extrabold text-xs text-white" style="background:${b.primaryColor}">${sec.ctaText || 'Send Message'}</button>
+              </div>
+            </div>
+          `;
+        } else {
+          const items = sec.items || [
+            { icon: 'fa-bolt', heading: 'Fast Performance', text: 'Optimized global edge delivery.' },
+            { icon: 'fa-shield-halved', heading: 'Enterprise Security', text: 'Free SSL & DDoS mitigation.' },
+            { icon: 'fa-wand-magic-sparkles', heading: 'AI Powered', text: 'Edit visually or via AI chat.' }
+          ];
+          innerHtml = `
+            <div class="py-12 px-6 sm:px-10 max-w-4xl mx-auto">
+              <div class="text-center mb-8">
+                <span class="text-[11px] font-extrabold uppercase tracking-widest" style="color:${b.primaryColor}">${sec.badge}</span>
+                <h2 contenteditable="true" onblur="updateInlineSectionField('${sec.id}', 'title', this.innerText)" class="font-display text-2xl sm:text-3xl font-extrabold mt-1 outline-none">${sec.title}</h2>
+                <p contenteditable="true" onblur="updateInlineSectionField('${sec.id}', 'subtitle', this.innerText)" class="text-xs sm:text-sm ${sec.darkTheme ? 'text-gray-300' : 'text-gray-600'} mt-1 outline-none">${sec.subtitle}</p>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                ${items.map(it => `
+                  <div class="p-5 rounded-2xl border ${sec.darkTheme ? 'bg-white/5 border-white/15' : 'bg-gray-50 border-gray-200'}">
+                    <div class="w-9 h-9 rounded-xl flex items-center justify-center text-white mb-3" style="background:${b.primaryColor}">
+                      <i class="fa-solid ${it.icon}"></i>
+                    </div>
+                    <h3 class="font-bold text-sm">${it.heading}</h3>
+                    <p class="text-xs ${sec.darkTheme ? 'text-gray-400' : 'text-gray-500'} mt-1">${it.text}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <div
+            onclick="selectBuilderSection('${sec.id}')"
+            style="${bgStyle}"
+            class="canvas-section group relative cursor-pointer ${isSelected ? 'selected-block' : ''}"
+          >
+            ${controlsOverlay}
+            ${innerHtml}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectBuilderSection(secId) {
+      selectedBuilderSectionId = secId;
+      renderBuilderCanvas();
+      renderBlockInspector();
+    }
+
+    function renderBlockInspector() {
+      const container = document.getElementById('inspector-content');
+      if (!container) return;
+      const sec = appState.builder.sections.find(s => s.id === selectedBuilderSectionId);
+      if (!sec) {
+        container.innerHTML = '<p class="text-gray-500">Select any section on the canvas to inspect its properties.</p>';
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="pb-3 border-b border-gray-200 flex items-center justify-between">
+            <span class="font-extrabold uppercase text-[#00A4A6]">Editing: ${sec.type}</span>
+            <span class="text-[10px] text-gray-400">${sec.id}</span>
+          </div>
+          <div>
+            <label class="block font-bold text-gray-700 mb-1">Eyebrow Badge</label>
+            <input type="text" value="${sec.badge || ''}" oninput="updateInlineSectionField('${sec.id}', 'badge', this.value); renderBuilderCanvas()" class="w-full px-3 py-2 rounded-xl border border-gray-300" />
+          </div>
+          <div>
+            <label class="block font-bold text-gray-700 mb-1">Section Headline</label>
+            <textarea rows="2" oninput="updateInlineSectionField('${sec.id}', 'title', this.value); renderBuilderCanvas()" class="w-full px-3 py-2 rounded-xl border border-gray-300">${sec.title || ''}</textarea>
+          </div>
+          <div>
+            <label class="block font-bold text-gray-700 mb-1">Subtitle / Copy</label>
+            <textarea rows="3" oninput="updateInlineSectionField('${sec.id}', 'subtitle', this.value); renderBuilderCanvas()" class="w-full px-3 py-2 rounded-xl border border-gray-300">${sec.subtitle || ''}</textarea>
+          </div>
+          <div class="flex items-center justify-between p-3 rounded-xl bg-gray-50 border border-gray-200">
+            <span class="font-bold text-gray-700">Dark Contrast Mode</span>
+            <button onclick="updateInlineSectionField('${sec.id}', 'darkTheme', ${!sec.darkTheme}); renderBuilderCanvas(); renderBlockInspector()" class="px-3 py-1 rounded-lg text-xs font-bold ${sec.darkTheme ? 'bg-[#111111] text-white' : 'bg-gray-200 text-gray-800'}">
+              ${sec.darkTheme ? 'Dark On' : 'Light On'}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function applyBuilderTheme(primary, dark, bg) {
+      appState.builder.primaryColor = primary;
+      appState.builder.darkColor = dark;
+      appState.builder.bgColor = bg;
+      saveState();
+      renderBuilderCanvas();
+      showToast('Applied new color palette across all website sections!');
+    }
+
+    function setBuilderViewport(mode) {
+      const wrapper = document.getElementById('builder-canvas-wrapper');
+      ['desktop', 'tablet', 'mobile'].forEach(m => {
+        const btn = document.getElementById(`vp-${m}`);
+        if (btn) {
+          btn.className = m === mode
+            ? 'px-3 py-1 rounded-lg bg-[#00A4A6] text-white text-xs font-bold transition'
+            : 'px-3 py-1 rounded-lg text-gray-300 hover:text-white text-xs font-bold transition';
+        }
+      });
+      if (mode === 'mobile') {
+        wrapper.style.maxWidth = '390px';
+      } else if (mode === 'tablet') {
+        wrapper.style.maxWidth = '768px';
+      } else {
+        wrapper.style.maxWidth = '1024px';
+      }
+    }
+
+    function populateBuilderDomainSelect() {
+      const sel = document.getElementById('builder-connected-domain');
+      if (!sel) return;
+      sel.innerHTML = appState.domains.map(d => `
+        <option value="${d.name}" ${d.name === appState.builder.connectedDomain ? 'selected' : ''}>${d.name}</option>
+      `).join('');
+    }
+
+    function saveBuilderState() {
+      const sel = document.getElementById('builder-connected-domain');
+      if (sel) appState.builder.connectedDomain = sel.value;
+      saveState();
+      renderBuilderCanvas();
+    }
+
+    function resetBuilderToDefault() {
+      appState.builder = JSON.parse(JSON.stringify(DEFAULT_BUILDER_STATE));
+      saveState();
+      renderBuilderCanvas();
+      showToast('Builder canvas reset to default template');
+    }
+
+    function publishBuilderSite() {
+      const dom = appState.builder.connectedDomain;
+      const title = appState.builder.projectTitle;
+      const existing = appState.hostedSites.find(s => s.domain === dom);
+      if (existing) {
+        existing.name = title;
+      } else {
+        appState.hostedSites.unshift({
+          id: 'site-' + Date.now(),
+          name: title,
+          domain: dom,
+          plan: 'Deluxe NVMe Cloud',
+          runtime: 'Edge Static + AI CMS',
+          ssl: true,
+          storageUsed: '1.8 GB',
+          bandwidth: '12 GB',
+          status: 'Online'
+        });
+      }
+      saveState();
+      showToast(`Published "${title}" live to https://${dom} with Auto-SSL!`);
+    }
+
+    function exportBuilderHtml() {
+      const b = appState.builder;
+      const htmlContent = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${b.projectTitle}</title>
+  <script src="https://cdn.tailwindcss.com"><\/script>
+</head>
+<body class="font-sans antialiased">
+  ${document.getElementById('builder-canvas-sections').innerHTML}
+</body>
+</html>`;
+      const blob = new Blob([htmlContent], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${b.projectTitle.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.html`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Exported standalone responsive HTML5 file!');
+    }
+
+    // -------------------------------------------------------------------------
+    // 8. INTEGRATED AI CHAT SYSTEM (LIVE CANVAS MUTATOR)
+    // -------------------------------------------------------------------------
+    function switchBuilderRightTab(tab) {
+      const aiPanel = document.getElementById('builder-ai-chat-panel');
+      const insPanel = document.getElementById('builder-inspector-panel');
+      const aiBtn = document.getElementById('br-tab-ai');
+      const insBtn = document.getElementById('br-tab-inspector');
+
+      if (tab === 'ai') {
+        aiPanel.classList.remove('hidden');
+        insPanel.classList.add('hidden');
+        aiBtn.className = 'py-3 text-xs font-extrabold text-[#008385] border-b-2 border-[#00A4A6] bg-white';
+        insBtn.className = 'py-3 text-xs font-extrabold text-gray-500 hover:text-gray-900';
+      } else {
+        aiPanel.classList.add('hidden');
+        insPanel.classList.remove('hidden');
+        insBtn.className = 'py-3 text-xs font-extrabold text-[#008385] border-b-2 border-[#00A4A6] bg-white';
+        aiBtn.className = 'py-3 text-xs font-extrabold text-gray-500 hover:text-gray-900';
+        renderBlockInspector();
+      }
+    }
+
+    function toggleAiChatDrawer() {
+      switchBuilderRightTab('ai');
+      document.getElementById('ai-chat-input')?.focus();
+    }
+
+    function appendAiMessage(sender, htmlText) {
+      const feed = document.getElementById('ai-chat-messages');
+      if (!feed) return;
+      const msg = document.createElement('div');
+      if (sender === 'user') {
+        msg.className = 'flex justify-end';
+        msg.innerHTML = `<div class="bg-[#111111] text-white px-3.5 py-2.5 rounded-2xl rounded-tr-sm max-w-[85%] leading-relaxed">${htmlText}</div>`;
+      } else {
+        msg.className = 'flex items-start gap-2';
+        msg.innerHTML = `
+          <div class="w-7 h-7 rounded-lg bg-[#00A4A6] text-white flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-robot text-[11px]"></i></div>
+          <div class="bg-gray-100 text-gray-800 px-3.5 py-2.5 rounded-2xl rounded-tl-sm max-w-[85%] leading-relaxed border border-gray-200">${htmlText}</div>
+        `;
+      }
+      feed.appendChild(msg);
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    function sendQuickAiCommand(cmd) {
+      document.getElementById('ai-chat-input').value = cmd;
+      handleAiChatSubmit();
+    }
+
+    function handleAiChatSubmit() {
+      const input = document.getElementById('ai-chat-input');
+      const prompt = input.value.trim();
+      if (!prompt) return;
+      input.value = '';
+      appendAiMessage('user', prompt);
+
+      const lower = prompt.toLowerCase();
+      let reply = '';
+
+      if (lower.includes('dark')) {
+        appState.builder.sections.forEach(s => s.darkTheme = true);
+        appState.builder.darkColor = '#090D16';
+        saveState();
+        renderBuilderCanvas();
+        reply = 'Done! I switched all sections on your live canvas to <strong>Midnight Dark Mode</strong> for high-contrast visual impact.';
+      } else if (lower.includes('light')) {
+        appState.builder.sections.forEach((s, idx) => s.darkTheme = idx === 0);
+        saveState();
+        renderBuilderCanvas();
+        reply = 'Switched your content blocks to a clean <strong>Pure White & Teal</strong> daylight layout.';
+      } else if (lower.includes('pricing')) {
+        addBuilderSection('pricing');
+        reply = 'I added a responsive <strong>3-Tier Pricing Table</strong> block to your page canvas!';
+      } else if (lower.includes('video')) {
+        addBuilderSection('video');
+        reply = 'Added an autoplaying <strong>HD Pixabay Video Showcase</strong> section to your canvas.';
+      } else if (lower.includes('contact') || lower.includes('form')) {
+        addBuilderSection('contact');
+        reply = 'Inserted a <strong>Lead Capture Contact Form</strong> section at the bottom of your site.';
+      } else if (lower.includes('review') || lower.includes('testimonial')) {
+        addBuilderSection('testimonials');
+        reply = 'Added a <strong>Customer Testimonials</strong> social proof block to boost conversions.';
+      } else if (lower.includes('ai startup') || lower.includes('rewrite') || lower.includes('headline')) {
+        const hero = appState.builder.sections.find(s => s.type === 'hero') || appState.builder.sections[0];
+        if (hero) {
+          hero.badge = 'AUTONOMOUS AI INFRASTRUCTURE';
+          hero.title = 'Deploy Intelligent Cloud Agents at Global Scale';
+          hero.subtitle = 'From idea to live .AI domain in 60 seconds. Engineered with NVMe speed, real-time analytics, and zero-config SSL.';
+          saveState();
+          renderBuilderCanvas();
+        }
+        reply = 'I rewrote your Hero section with high-converting <strong>AI Startup</strong> copy and updated the live preview!';
+      } else if (lower.includes('emerald') || lower.includes('green') || lower.includes('teal')) {
+        applyBuilderTheme('#00A4A6', '#111111', '#FFFFFF');
+        reply = 'Applied the signature <strong>GoDaddy Emerald & Teal</strong> color system across your site.';
+      } else if (lower.includes('purple') || lower.includes('indigo')) {
+        applyBuilderTheme('#6366F1', '#0F172A', '#F8FAFC');
+        reply = 'Updated your brand accent palette to <strong>Electric Indigo</strong>!';
+      } else {
+        const hero = appState.builder.sections[0];
+        if (hero) {
+          hero.subtitle = `Updated via AI Co-Pilot: "${prompt}" — Ready to publish live to ${appState.builder.connectedDomain}.`;
+          saveState();
+          renderBuilderCanvas();
+        }
+        reply = `I've updated your live website content based on <em>"${prompt}"</em>. You can also click any headline directly on the canvas to fine-tune it or say <strong>"Add a pricing table"</strong>.`;
+      }
+
+      setTimeout(() => appendAiMessage('ai', reply), 260);
+    }
+
+    // -------------------------------------------------------------------------
+    // 9. CART & CHECKOUT MODAL
+    // -------------------------------------------------------------------------
+    function addToCart(name, price, kind) {
+      appState.cart.push({ id: 'cart-' + Date.now(), name, price, kind });
+      saveState();
+      showToast(`Added "${name}" ($${price.toFixed(2)}) to cart`);
+    }
+
+    function openCartModal() {
+      const list = document.getElementById('cart-items-list');
+      const totalEl = document.getElementById('cart-total-price');
+      if (appState.cart.length === 0) {
+        list.innerHTML = '<p class="text-sm text-gray-500 text-center py-6">Your cart is currently empty. Add a domain or NVMe hosting plan!</p>';
+        totalEl.textContent = '$0.00';
+      } else {
+        let sum = 0;
+        list.innerHTML = appState.cart.map((item, idx) => {
+          sum += item.price;
+          return `
+            <div class="flex items-center justify-between p-3 rounded-xl bg-gray-50 border border-gray-200 text-xs sm:text-sm">
+              <div>
+                <div class="font-bold text-gray-900">${item.name}</div>
+                <div class="text-[11px] uppercase text-[#00A4A6] font-bold">${item.kind}</div>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="font-extrabold text-gray-900">$${item.price.toFixed(2)}</span>
+                <button onclick="removeCartItem(${idx})" class="text-rose-500 hover:text-rose-700"><i class="fa-solid fa-trash"></i></button>
+              </div>
+            </div>
+          `;
+        }).join('');
+        totalEl.textContent = `$${sum.toFixed(2)}`;
+      }
+      document.getElementById('cart-modal').classList.remove('hidden');
+    }
+
+    function removeCartItem(idx) {
+      appState.cart.splice(idx, 1);
+      saveState();
+      openCartModal();
+    }
+
+    function checkoutCart() {
+      if (appState.cart.length === 0) {
+        closeModal('cart-modal');
+        return;
+      }
+      appState.cart.forEach(item => {
+        if (item.kind === 'domain') {
+          registerDomainInstant(item.name);
+        } else if (item.kind === 'hosting') {
+          appState.hostedSites.unshift({
+            id: 'site-' + Date.now() + Math.random(),
+            name: `${item.name} Instance`,
+            domain: appState.domains[0]?.name || 'novadaddy-demo.com',
+            plan: item.name,
+            runtime: 'Node.js 20 + NVMe Cache',
+            ssl: true,
+            storageUsed: '0.5 GB',
+            bandwidth: '0 GB',
+            status: 'Online'
+          });
+        }
+      });
+      appState.cart = [];
+      saveState();
+      closeModal('cart-modal');
+      showToast('Order complete! All domains & NVMe hosting instances are now live.');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    // -------------------------------------------------------------------------
+    // 10. INITIALIZE APPLICATION ON LOAD
+    // -------------------------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      updateHeaderCounters();
+      renderHeroSlider();
+      renderHostingPlans();
+      runDomainGenerator();
+      renderRegisteredDomains();
+      renderHostedSites();
+      filterTemplates();
+      renderBuilderPalette();
+      renderBuilderCanvas();
+      populateBuilderDomainSelect();
+
+      appendAiMessage(
+        'ai',
+        'Hi! I am your <strong>NovaDaddy AI Site Builder Co-Pilot</strong>. Ask me to <em>"Switch to dark mode"</em>, <em>"Rewrite hero for an AI startup"</em>, or <em>"Add a pricing table"</em>—and watch your website update live!'
+      );
+    });
+  </script>
+</body>
+</html>
